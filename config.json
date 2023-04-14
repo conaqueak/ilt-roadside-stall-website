@@ -1,0 +1,5 @@
+{
+    "SERVER_API_URL_PREFIX": "http://localhost:4000/api",
+    "IMAGE_URL_PREFIX": "https://oss.coinaqrs.com/ffxivasset",
+    "PAGE_TITLE_SUFFIX": " - 凍檸茶路邊攤"
+}
