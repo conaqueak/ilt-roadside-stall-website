@@ -1,0 +1,60 @@
+{
+    "JOB_REFERENCE": [
+        [1, "刻木匠", "Carpenter"],
+        [2, "锻铁匠", "Blacksmith"],
+        [3, "铸甲匠", "Armorer"],
+        [4, "雕金匠", "Goldsmith"],
+        [5, "制革匠", "Leatherworker"],
+        [6, "裁衣匠", "Weaver"],
+        [7, "炼金术士", "Alchemist"],
+        [8, "烹调师", "Culinarian"]
+    ],
+    "PRODUCT_TYPE_REFERENCE": [
+        ["leve", "理符任务独立包"],
+        ["job", "职业任务独立包"],
+        ["leve-and-job", "理符/职业任务组合包"]
+    ],
+    "LEVE_QUEST_TYPE_REFERENCE": [
+        [19, "筹集委托"],
+        [18, "1-68/80-88级(大规模)制作委托"],
+        [26, "20-68级(大规模)批发委托"],
+        [46, "70-78级制作委托"],
+        [47, "70-78级批发委托"]
+    ],
+    "JOB_QUEST_REFERENCE": [
+        [1, true],
+        [5, true],
+        [10, true],
+        [15, true],
+        [20, true],
+        [25, true],
+        [30, true],
+        [35, true],
+        [40, true],
+        [45, true],
+        [50, true],
+        [50, false],
+        [53, true],
+        [55, true],
+        [58, true],
+        [60, true],
+        [60, false]
+    ],
+    "ORDER_STATUS_REFERENCE": [
+        [1, "已下单"],
+        [2, "已接单"],
+        [3, "已结单"]
+    ],
+    "PRODUCT_STATUS_REFERENCE": [
+        [1, "正在制定计划"],
+        [2, "等待计划执行"],
+        [3, "正在制作成品"],
+        [4, "仓库正在打包"],
+        [5, "待取件/送货中"],
+        [6, "已签收"]
+    ],
+    "COLLECT_OPTION_REFERENCE": [
+        ["pickup", "门店自提"],
+        ["delivery", "送货上门"]
+    ]
+}
