@@ -1,4 +1,9 @@
 import { makeAutoObservable } from "mobx";
+import axios from "axios";
+
+import config from '../../config.json';
+
+import { getJWTDecodedFromLocalStorage } from '../utils/localStorage';
 
 class Profile {
 	constructor() {
@@ -34,33 +39,57 @@ class Profile {
 	applyResponseMessage = ''; // 保存并更新按钮附近的提示文字内容
 	applyResponseType = ''; // 保存并更新按钮附近的提示文字类型
 
-    resetAll = () => {
-        this.majorErrorMessage = ''; // 个人信息页面的总错误信息
+	resetAll = () => {
+		this.majorErrorMessage = ''; // 个人信息页面的总错误信息
 
-        this.currentName = ''; // 当前名称
-        this.currentAccount = ''; // 当前账号
-        this.currentQQ = ''; // 当前绑定QQ
+		this.currentName = ''; // 当前名称
+		this.currentAccount = ''; // 当前账号
+		this.currentQQ = ''; // 当前绑定QQ
 
-        this.newNameField = ''; // 新名称栏位的内容
-        this.newNameFieldValid = true; // 新名称栏位内容的有效性
-        this.newAccountField = ''; // 新账号栏位的内容
-        this.newAccountFieldValid = true; // 新账号栏位内容的有效性
-        this.newPasswordField = ''; // 新密码栏位的内容
-        this.newPasswordFieldValid = true; // 新密码栏位内容的有效性
-        this.newQQField = ''; // 新绑定QQ栏位的内容
-        this.newQQFieldValid = true; // 新绑定QQ栏位内容的有效性
-        this.newVerificationField = ''; // 新认证码栏位的内容
+		this.newNameField = ''; // 新名称栏位的内容
+		this.newNameFieldValid = true; // 新名称栏位内容的有效性
+		this.newAccountField = ''; // 新账号栏位的内容
+		this.newAccountFieldValid = true; // 新账号栏位内容的有效性
+		this.newPasswordField = ''; // 新密码栏位的内容
+		this.newPasswordFieldValid = true; // 新密码栏位内容的有效性
+		this.newQQField = ''; // 新绑定QQ栏位的内容
+		this.newQQFieldValid = true; // 新绑定QQ栏位内容的有效性
+		this.newVerificationField = ''; // 新认证码栏位的内容
 
-        this.changeNameTip = '长度为1-16位，可由汉字、英文字母与数字组成，每个汉字会占用2位长度'; // 修改名称板块的提示文字内容
-        this.changeAccountTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头'; // 修改账号板块的提示文字内容
-        this.changePasswordTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成'; // 修改密码板块的提示文字内容
-        this.changeQQTip = '请向客户支持人员获取新QQ的认证码'; // 修改绑定QQ板块的提示文字内容
+		this.changeNameTip = '长度为1-16位，可由汉字、英文字母与数字组成，每个汉字会占用2位长度'; // 修改名称板块的提示文字内容
+		this.changeAccountTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头'; // 修改账号板块的提示文字内容
+		this.changePasswordTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成'; // 修改密码板块的提示文字内容
+		this.changeQQTip = '请向客户支持人员获取新QQ的认证码'; // 修改绑定QQ板块的提示文字内容
 
-        this.passwordDisplay = false; // 新密码栏位的内容是否明文显示
+		this.passwordDisplay = false; // 新密码栏位的内容是否明文显示
 
-        this.applyResponseMessage = ''; // 保存并更新按钮附近的提示文字内容
-        this.applyResponseType = ''; // 保存并更新按钮附近的提示文字类型
-    }
+		this.applyResponseMessage = ''; // 保存并更新按钮附近的提示文字内容
+		this.applyResponseType = ''; // 保存并更新按钮附近的提示文字类型
+	}
+
+	updateLatestProfile = async () => {
+		const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+		if (jwtDecoded != null) {
+			await axios.post(`${config.SERVER_API_URL_PREFIX}/auth/get_profile_information`, {
+				id: jwtDecoded.id
+			})
+				.then(response => {
+					this.latestProfile = response.data;
+					this.latestAccessPermission = response.data.permission.split(',');
+					// console.log(this.latestAccessPermission)
+				})
+				.catch(error => {
+					console.log(error);
+				});
+		} else {
+			this.latestProfile = null;
+			this.latestAccessPermission = [];
+		}
+	}
+
+	clearLatestProfile = () => {
+		this.latestProfile = null;
+	}
 }
 
 export default new Profile();
