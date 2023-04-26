@@ -90,6 +90,10 @@ class Profile {
 	clearLatestProfile = () => {
 		this.latestProfile = null;
 	}
+
+    updateMajorErrorMessage = (message: string) => {
+        this.majorErrorMessage = message;
+    }
 }
 
 export default new Profile();
