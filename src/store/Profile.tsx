@@ -1,0 +1,38 @@
+import { makeAutoObservable } from "mobx";
+
+class Profile {
+	constructor() {
+		makeAutoObservable(this, {}, { autoBind: true });
+	}
+
+	latestProfile: any = null; // 最新的个人信息数据
+	latestAccessPermission: any = []; // 最新的持有权限数据
+
+	majorErrorMessage = ''; // 个人信息页面的总错误信息
+
+	currentName = ''; // 当前名称
+	currentAccount = ''; // 当前账号
+	currentQQ = ''; // 当前绑定QQ
+
+	newNameField = ''; // 新名称栏位的内容
+	newNameFieldValid = true; // 新名称栏位内容的有效性
+	newAccountField = ''; // 新账号栏位的内容
+	newAccountFieldValid = true; // 新账号栏位内容的有效性
+	newPasswordField = ''; // 新密码栏位的内容
+	newPasswordFieldValid = true; // 新密码栏位内容的有效性
+	newQQField = ''; // 新绑定QQ栏位的内容
+	newQQFieldValid = true; // 新绑定QQ栏位内容的有效性
+	newVerificationField = ''; // 新认证码栏位的内容
+
+	changeNameTip = '长度为1-16位，可由汉字、英文字母与数字组成，每个汉字会占用2位长度'; // 修改名称板块的提示文字内容
+	changeAccountTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头'; // 修改账号板块的提示文字内容
+	changePasswordTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成'; // 修改密码板块的提示文字内容
+	changeQQTip = '请向客户支持人员获取新QQ的认证码'; // 修改绑定QQ板块的提示文字内容
+
+	passwordDisplay = false; // 新密码栏位的内容是否明文显示
+
+	applyResponseMessage = ''; // 保存并更新按钮附近的提示文字内容
+	applyResponseType = ''; // 保存并更新按钮附近的提示文字类型
+}
+
+export default new Profile();
