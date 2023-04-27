@@ -226,6 +226,55 @@ class Profile {
 	bindNewVerificationField = (event: any) => {
 		this.newVerificationField = event.target.value;
 	}
+
+	updatePasswordDisplay = (boolean?: boolean) => {
+		if (boolean != undefined) {
+			this.passwordDisplay = boolean;
+		} else {
+			this.passwordDisplay = this.passwordDisplay ? false : true;
+		}
+	}
+
+	applyFinalCheck = () => {
+		this.applyResponseType = 'error';
+		this.applyResponseMessage = '';
+		let available = true;
+		if (this.newNameField.length == 0 && this.newAccountField.length == 0 && this.newPasswordField.length == 0 && this.newQQField.length == 0 && this.newVerificationField.length == 0) {
+			available = false;
+			this.applyResponseMessage = '没有任何栏位填写了内容';
+		} else if (!this.newNameFieldValid || !this.newAccountFieldValid || !this.newPasswordFieldValid || !this.newQQFieldValid) {
+			available = false;
+			this.applyResponseMessage = '有部分栏位填写不正确，已为您高亮显示';
+		} else if (this.newQQField.length != 0 && !/^[0-9]{6}$/.test(this.newVerificationField)) {
+			available = false;
+			this.applyResponseMessage = '您需要先向自助客户支持人员申请认证码';
+		}
+		// 如果所有检测通过，则向服务器发起请求
+		if (available) {
+			const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+			axios.post(`${config.SERVER_API_URL_PREFIX}/auth/update_profile_information`, {
+				id: jwtDecoded.id,
+				name: this.newNameField,
+				account: this.newAccountField,
+				password: this.newPasswordField,
+				qq: this.newQQField,
+				verificationCode: this.newVerificationField
+			})
+				.then(response => {
+					this.resetAll();
+					this.applyResponseType = 'success';
+					this.applyResponseMessage = '已成功为阁下更新个人信息 (ﾉ´▽｀)ﾉ♪';
+					this.updateLatestProfile();
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.applyResponseMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.applyResponseMessage = error.response.data;
+					}
+				});
+		}
+	}
 }
 
 export default new Profile();
