@@ -91,33 +91,141 @@ class Profile {
 		this.latestProfile = null;
 	}
 
-    updateMajorErrorMessage = (message: string) => {
-        this.majorErrorMessage = message;
-    }
+	updateMajorErrorMessage = (message: string) => {
+		this.majorErrorMessage = message;
+	}
 
-    requestProfileInformation = () => {
-        const jwtDecoded: any = getJWTDecodedFromLocalStorage();
-        if(jwtDecoded != null) {
-            axios.post(`${config.SERVER_API_URL_PREFIX}/auth/get_profile_information`, {
-                id: jwtDecoded.id
-            }, { timeout: 5000 })
-            .then(response => {
-                this.currentName = response.data.name;
-                this.currentAccount = response.data.account;
-                this.currentQQ = response.data.qq;
-            })
-            .catch(error => {
-                if(error.code == 'ERR_NETWORK') {
-                    this.majorErrorMessage = '您的网络连接可能断开了或服务器未启动';
-                } else {
-                    this.majorErrorMessage = error.response.data;
-                }
-                return null;
-            });
-        } else {
-            return;
-        }
-    }
+	requestProfileInformation = () => {
+		const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+		if (jwtDecoded != null) {
+			axios.post(`${config.SERVER_API_URL_PREFIX}/auth/get_profile_information`, {
+				id: jwtDecoded.id
+			}, { timeout: 5000 })
+				.then(response => {
+					this.currentName = response.data.name;
+					this.currentAccount = response.data.account;
+					this.currentQQ = response.data.qq;
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.majorErrorMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.majorErrorMessage = error.response.data;
+					}
+					return null;
+				});
+		} else {
+			return;
+		}
+	}
+
+	bindNewNameField = (event: any) => {
+		this.newNameField = event.target.value;
+	}
+
+	checkNewNameField = () => {
+		// 在判断之前先计算栏位内容长度
+		let byteLength = 0;
+		for (let i = 0; i < this.newNameField.length; i++) {
+			if (this.newNameField.charCodeAt(i) <= 127) {
+				byteLength += 1;
+			} else {
+				byteLength += 2;
+			}
+		}
+		// 判断栏位内容是否符合条件
+		if (this.newNameField.length == 0) {
+			this.newNameFieldValid = true;
+		} else if (byteLength < 1 || byteLength > 16) {
+			this.newNameFieldValid = false;
+			this.changeNameTip = `名称长度需为1-16位，您提供了${byteLength}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9A-Za-z\u4E00-\u9FA5]*$/.test(this.newNameField)) {
+			this.newNameFieldValid = false;
+			this.changeNameTip = `名称只能由汉字、英文字母与数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.newNameFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.newNameFieldValid) {
+			this.changeNameTip = '长度为1-16位，可由汉字、英文字母与数字组成，每个汉字会占用2位长度';
+		}
+	}
+
+	bindNewAccountField = (event: any) => {
+		this.newAccountField = event.target.value;
+	}
+
+	checkNewAccountField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.newAccountField.length == 0) {
+			this.newAccountFieldValid = true;
+		} else if (this.newAccountField.length < 6 || this.newAccountField.length > 16) {
+			this.newAccountFieldValid = false;
+			this.changeAccountTip = `账号长度需为6-16位，您提供了${this.newAccountField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9a-zA-Z]{6,16}$/.test(this.newAccountField)) {
+			this.newAccountFieldValid = false;
+			this.changeAccountTip = `账号只能由英文字母与数字组成 [○･｀Д´･ ○]！`;
+		} else if (!/^[a-zA-Z]/.test(this.newAccountField)) {
+			this.newAccountFieldValid = false;
+			this.changeAccountTip = `账号需以英文字母开头 [○･｀Д´･ ○]！`;
+		} else {
+			this.newAccountFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.newAccountFieldValid) {
+			this.changeAccountTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头';
+		}
+	}
+
+	bindNewPasswordField = (event: any) => {
+		this.newPasswordField = event.target.value;
+	}
+
+	checkNewPasswordField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.newPasswordField.length == 0) {
+			this.newPasswordFieldValid = true;
+		} else if (this.newPasswordField.length < 6 || this.newPasswordField.length > 20) {
+			this.newPasswordFieldValid = false;
+			this.changePasswordTip = `密码长度需为6-20位，您提供了${this.newPasswordField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.newPasswordField)) {
+			this.newPasswordFieldValid = false;
+			this.changePasswordTip = `密码只能由英文字母、英文符号与数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.newPasswordFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.newPasswordFieldValid) {
+			this.changePasswordTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成';
+		}
+	}
+
+	bindNewQQField = (event: any) => {
+		this.newQQField = event.target.value;
+	}
+
+	checkNewQQField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.newQQField.length == 0) {
+			this.newQQFieldValid = true;
+		} else if (this.newQQField.length > 20) {
+			this.newQQFieldValid = false;
+			this.changeQQTip = `QQ账号长度过长了，您提供了${this.newQQField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9]+$/.test(this.newQQField)) {
+			this.newQQFieldValid = false;
+			this.changeQQTip = `QQ账号只能由数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.newQQFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.newQQFieldValid) {
+			this.changeQQTip = '请向客户支持人员获取新QQ的认证码';
+		}
+	}
+
+	bindNewVerificationField = (event: any) => {
+		this.newVerificationField = event.target.value;
+	}
 }
 
 export default new Profile();
