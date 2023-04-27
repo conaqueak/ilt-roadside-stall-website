@@ -94,6 +94,30 @@ class Profile {
     updateMajorErrorMessage = (message: string) => {
         this.majorErrorMessage = message;
     }
+
+    requestProfileInformation = () => {
+        const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+        if(jwtDecoded != null) {
+            axios.post(`${config.SERVER_API_URL_PREFIX}/auth/get_profile_information`, {
+                id: jwtDecoded.id
+            }, { timeout: 5000 })
+            .then(response => {
+                this.currentName = response.data.name;
+                this.currentAccount = response.data.account;
+                this.currentQQ = response.data.qq;
+            })
+            .catch(error => {
+                if(error.code == 'ERR_NETWORK') {
+                    this.majorErrorMessage = '您的网络连接可能断开了或服务器未启动';
+                } else {
+                    this.majorErrorMessage = error.response.data;
+                }
+                return null;
+            });
+        } else {
+            return;
+        }
+    }
 }
 
 export default new Profile();
