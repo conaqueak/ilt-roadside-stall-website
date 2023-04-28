@@ -142,6 +142,26 @@ class Authentication {
 
 		this.findbackErrorMessage = ''; // 找回页的错误提示文字内容
 	}
+
+	updateAuthOpen = (boolean?: boolean) => {
+		if (boolean == undefined) {
+			this.authOpen = this.authOpen ? false : true;
+		} else {
+			this.authOpen = boolean;
+		}
+	}
+
+	updateAuthMode = (mode: string) => {
+		this.authMode = mode;
+	}
+
+	updatePasswordDisplay = (boolean?: boolean) => {
+		if (boolean == undefined) {
+			this.passwordDisplay = this.passwordDisplay ? false : true;
+		} else {
+			this.passwordDisplay = boolean;
+		}
+	}
 }
 
 export default new Authentication();
