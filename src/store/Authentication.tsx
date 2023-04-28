@@ -75,6 +75,73 @@ class Authentication {
 	findbackCaptchaCode = ''; // 找回页的验证码
 
 	findbackErrorMessage = ''; // 找回页的错误提示文字内容
+
+	resetAll = () => {
+		this.authOpen = false; // 认证面板是否开启
+		this.authMode = 'login'; // 当前认证模式（login = 登录，register = 注册，findback = 找回）
+
+		this.passwordDisplay = false; // 密码栏是否显示明文密码
+
+		// register
+		this.registerAccountField = ''; // 注册页的账号栏位内容
+		this.registerAccountFieldValid = true; // 注册页的账号栏位内容的有效性
+		this.registerAccountFieldTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头'; // 注册页的账号栏位的提示文字内容
+
+		this.registerPasswordField = ''; // 注册页的密码栏位内容
+		this.registerPasswordFieldValid = true; // 注册页的密码栏位内容的有效性
+		this.registerPasswordFieldTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成'; // 注册页的密码栏位的提示文字内容
+
+		this.registerQQField = ''; // 注册页的QQ栏位内容
+		this.registerQQFieldValid = true; // 注册页的QQ栏位内容的有效性
+		this.registerQQFieldTip = '提供的QQ账号将与该账号绑定，并作身份核实之用'; // 注册页的QQ栏位的提示文字内容
+
+		this.registerVerificationField = ''; // 注册页的认证码栏位内容
+		this.registerVerificationFieldValid = true; // 注册页的认证码栏位内容的有效性
+
+		this.registerCaptchaField = ''; // 注册页的验证码栏位内容
+		this.registerCaptchaFieldValid = true; // 注册页的验证码栏位内容的有效性
+
+		this.registerCaptchaCode = ''; // 注册页的验证码
+
+		this.registerErrorMessage = ''; // 注册页的错误提示文字内容
+
+		// login
+		this.loginAccountField = ''; // 登录页的账号栏位内容
+		this.loginAccountFieldValid = true; // 登录页的账号栏位内容的有效性
+
+		this.loginPasswordField = ''; // 登录页的密码栏位内容
+		this.loginPasswordFieldValid = true;  // 登录页的密码栏位内容的有效性
+
+		this.loginCaptchaField = ''; // 登录页的验证码栏位内容
+		this.loginCaptchaFieldValid = true;  // 登录页的验证码栏位内容的有效性
+
+		this.loginCaptchaCode = ''; // 登录页的验证码
+
+		this.loginErrorMessage = ''; // 登录页的错误提示文字内容
+
+		// findback
+		this.findbackAccountField = ''; // 找回页的账号栏位内容
+		this.findbackAccountFieldValid = true; // 找回页的账号栏位内容的有效性
+		this.findbackAccountFieldTip = '需要找回密码的账号'; // 找回页的账号栏位的提示文字内容
+
+		this.findbackPasswordField = ''; // 找回页的密码栏位内容
+		this.findbackPasswordFieldValid = true; // 找回页的密码栏位内容的有效性
+		this.findbackPasswordFieldTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成'; // 找回页的密码栏位的提示文字内容
+
+		this.findbackQQField = ''; // 找回页的QQ栏位内容
+		this.findbackQQFieldValid = true; // 找回页的QQ栏位内容的有效性
+		this.findbackQQFieldTip = '注册时所绑定的QQ账号'; // 找回页的QQ栏位的提示文字内容
+
+		this.findbackVerificationField = ''; // 找回页的认证码栏位内容
+		this.findbackVerificationFieldValid = true; // 找回页的认证码栏位内容的有效性
+
+		this.findbackCaptchaField = ''; // 找回页的验证码栏位内容
+		this.findbackCaptchaFieldValid = true; // 找回页的验证码栏位内容的有效性
+
+		this.findbackCaptchaCode = ''; // 找回页的验证码
+
+		this.findbackErrorMessage = ''; // 找回页的错误提示文字内容
+	}
 }
 
 export default new Authentication();
