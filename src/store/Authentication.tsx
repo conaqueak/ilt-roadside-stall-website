@@ -1,4 +1,13 @@
 import { makeAutoObservable } from "mobx";
+import config from '../../config.json';
+
+import axios from "axios";
+import jwtDecode from "jwt-decode";
+
+import MainStore from './Main';
+import ProfileStore from './Profile';
+
+import generateCaptchaCode from "../utils/captchaCode";
 
 class Authentication {
 	constructor() {
@@ -160,6 +169,97 @@ class Authentication {
 			this.passwordDisplay = this.passwordDisplay ? false : true;
 		} else {
 			this.passwordDisplay = boolean;
+		}
+	}
+
+	// Field: Login
+	bindLoginAccountField = (event: any) => {
+		this.loginAccountField = event.target.value;
+	}
+
+	checkLoginAccountField = () => {
+		this.loginAccountFieldValid = true;
+	}
+
+	bindLoginPasswordField = (event: any) => {
+		this.loginPasswordField = event.target.value;
+	}
+
+	checkLoginPasswordField = () => {
+		this.loginPasswordFieldValid = true;
+	}
+
+	bindLoginCaptchaField = (event: any) => {
+		this.loginCaptchaField = String(event.target.value).toUpperCase();
+	}
+
+	clearLoginCaptchaField = () => {
+		this.loginCaptchaField = '';
+	}
+
+	checkLoginCaptchaField = () => {
+		this.loginCaptchaFieldValid = true;
+	}
+
+	updateLoginCaptchaCode = (code: string) => {
+		this.loginCaptchaCode = code.toUpperCase();
+	}
+
+	loginFinalCheck = () => {
+		this.loginErrorMessage = '';
+		let available = true;
+		if (this.loginAccountField.length == 0 || this.loginPasswordField.length == 0 || this.loginCaptchaField.length == 0) {
+			available = false;
+			if (this.loginAccountField.length == 0) {
+				this.loginAccountFieldValid = false;
+			}
+			if (this.loginPasswordField.length == 0) {
+				this.loginPasswordFieldValid = false;
+			}
+			if (this.loginCaptchaField.length == 0) {
+				this.loginCaptchaFieldValid = false;
+			}
+			this.loginErrorMessage = '所有栏位都为必填栏位，已为您高亮显示空栏位';
+		} else if (this.loginCaptchaField != this.loginCaptchaCode) {
+			available = false;
+			this.loginErrorMessage = '验证码不正确，已为您更换新的验证码，请重新输入';
+		} else if (
+			this.loginAccountField.length < 6 ||
+			this.loginAccountField.length > 16 ||
+			this.loginPasswordField.length < 6 ||
+			this.loginPasswordField.length > 20 ||
+			!/^[a-zA-Z][0-9a-zA-Z]{5,15}$/.test(this.loginAccountField) ||
+			!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.loginPasswordField)
+		) {
+			available = false;
+			this.loginErrorMessage = '账号或密码不正确_(:з」∠)_';
+		}
+		// 重置验证码
+		this.loginCaptchaField = '';
+		this.updateLoginCaptchaCode(generateCaptchaCode('login-captcha-image'));
+		// 如果所有检测通过，则向服务器发起请求
+		if (available) {
+			axios.post(`${config.SERVER_API_URL_PREFIX}/auth/login`, {
+				account: this.loginAccountField,
+				password: this.loginPasswordField
+			}, { timeout: 5000 })
+				.then(response => {
+					localStorage.setItem('token', response.data);
+					const tokenDecoded: any = jwtDecode(response.data);
+					MainStore.updateLoaderLoading(true, '登录中', `正在为您登录`);
+					setTimeout(() => {
+						ProfileStore.updateLatestProfile();
+						MainStore.updateLoaderLoading(false, '已登录', `欢迎回来！${tokenDecoded.name} 阁下。`);
+						this.resetAll();
+					}, 1500);
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.loginErrorMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.loginErrorMessage = error.response.data;
+					}
+				});
 		}
 	}
 }
