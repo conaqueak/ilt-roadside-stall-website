@@ -262,6 +262,164 @@ class Authentication {
 				});
 		}
 	}
+
+	// Field: Register
+	bindRegisterAccountField = (event: any) => {
+		this.registerAccountField = event.target.value;
+	}
+
+	checkRegisterAccountField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.registerAccountField.length == 0) {
+			this.registerAccountFieldValid = true;
+		} else if (this.registerAccountField.length < 6 || this.registerAccountField.length > 16) {
+			this.registerAccountFieldValid = false;
+			this.registerAccountFieldTip = `账号长度需为6-16位，您提供了${this.registerAccountField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9a-zA-Z]{6,16}$/.test(this.registerAccountField)) {
+			this.registerAccountFieldValid = false;
+			this.registerAccountFieldTip = `账号只能由英文字母与数字组成 [○･｀Д´･ ○]！`;
+		} else if (!/^[a-zA-Z]/.test(this.registerAccountField)) {
+			this.registerAccountFieldValid = false;
+			this.registerAccountFieldTip = `账号需以英文字母开头 [○･｀Д´･ ○]！`;
+		} else {
+			this.registerAccountFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.registerAccountFieldValid) {
+			this.registerAccountFieldTip = '长度为6-16位，可由英文字母与数字组成，以英文字母开头';
+		}
+	}
+
+	bindRegisterPasswordField = (event: any) => {
+		this.registerPasswordField = event.target.value;
+	}
+
+	checkRegisterPasswordField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.registerPasswordField.length == 0) {
+			this.registerPasswordFieldValid = true;
+		} else if (this.registerPasswordField.length < 6 || this.registerPasswordField.length > 20) {
+			this.registerPasswordFieldValid = false;
+			this.registerPasswordFieldTip = `密码长度需为6-20位，您提供了${this.registerPasswordField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.registerPasswordField)) {
+			this.registerPasswordFieldValid = false;
+			this.registerPasswordFieldTip = `密码只能由英文字母、英文符号与数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.registerPasswordFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.registerPasswordFieldValid) {
+			this.registerPasswordFieldTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成';
+		}
+	}
+
+	bindRegisterQQField = (event: any) => {
+		this.registerQQField = event.target.value;
+	}
+
+	checkRegisterQQField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.registerQQField.length == 0) {
+			this.registerQQFieldValid = true;
+		} else if (this.registerQQField.length > 20) {
+			this.registerQQFieldValid = false;
+			this.registerQQFieldTip = `QQ账号长度过长了，您提供了${this.registerQQField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9]+$/.test(this.registerQQField)) {
+			this.registerQQFieldValid = false;
+			this.registerQQFieldTip = `QQ账号只能由数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.registerQQFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.registerQQFieldValid) {
+			this.registerQQFieldTip = '提供的QQ账号将与该账号绑定，并作身份核实之用';
+		}
+	}
+
+	bindRegisterVerificationField = (event: any) => {
+		this.registerVerificationField = event.target.value;
+	}
+
+	checkRegisterVerificationField = () => {
+		this.registerVerificationFieldValid = true;
+	}
+
+	bindRegisterCaptchaField = (event: any) => {
+		this.registerCaptchaField = String(event.target.value).toUpperCase();
+	}
+
+	clearRegisterCaptchaField = () => {
+		this.registerCaptchaField = '';
+	}
+
+	checkRegisterCaptchaField = () => {
+		this.registerCaptchaFieldValid = true;
+	}
+
+	updateRegisterCaptchaCode = (code: string) => {
+		this.registerCaptchaCode = code.toUpperCase();
+	}
+
+	registerFinalCheck = async () => {
+		this.registerErrorMessage = '';
+		let available = true;
+		if (this.registerAccountField.length == 0 || this.registerPasswordField.length == 0 || this.registerQQField.length == 0 || this.registerVerificationField.length == 0 || this.registerCaptchaField.length == 0) {
+			available = false;
+			if (this.registerAccountField.length == 0) {
+				this.registerAccountFieldValid = false;
+			}
+			if (this.registerPasswordField.length == 0) {
+				this.registerPasswordFieldValid = false;
+			}
+			if (this.registerQQField.length == 0) {
+				this.registerQQFieldValid = false;
+			}
+			if (this.registerVerificationField.length == 0) {
+				this.registerVerificationFieldValid = false;
+			}
+			if (this.registerCaptchaField.length == 0) {
+				this.registerCaptchaFieldValid = false;
+			}
+			this.registerErrorMessage = '所有栏位都为必填栏位，已为您高亮显示空栏位';
+		} else if (!this.registerAccountFieldValid || !this.registerPasswordFieldValid || !this.registerQQFieldValid || !this.registerVerificationFieldValid || !this.registerCaptchaFieldValid) {
+			available = false;
+			this.registerErrorMessage = '有部分栏位填写不正确，已为您高亮显示';
+		} else if (this.registerCaptchaField != this.registerCaptchaCode) {
+			available = false;
+			this.registerErrorMessage = '验证码不正确，已为您更换新的验证码，请重新输入';
+		} else if (!/^[0-9]{6}$/.test(this.registerVerificationField)) {
+			available = false;
+			this.registerErrorMessage = '您需要先向自助客户支持人员申请认证码';
+		}
+		// 重置验证码
+		this.registerCaptchaField = '';
+		this.updateRegisterCaptchaCode(generateCaptchaCode('register-captcha-image'));
+		// 如果所有检测通过，则向服务器发起请求
+		if (available) {
+			axios.post(`${config.SERVER_API_URL_PREFIX}/auth/register`, {
+				account: this.registerAccountField,
+				password: this.registerPasswordField,
+				qq: this.registerQQField,
+				verificationCode: this.registerVerificationField
+			})
+				.then(response => {
+					localStorage.setItem('token', response.data);
+					const tokenDecoded: any = jwtDecode(response.data);
+					MainStore.updateLoaderLoading(true, '注册中', `正在为您注册`);
+					setTimeout(() => {
+						MainStore.updateLoaderLoading(false, '注册完成', `${tokenDecoded.name} 阁下，您的登记手续已完成，欢迎光临！`);
+						this.resetAll();
+					}, 1500);
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.registerErrorMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.registerErrorMessage = error.response.data;
+					}
+				});
+		}
+	}
 }
 
 export default new Authentication();
