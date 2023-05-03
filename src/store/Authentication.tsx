@@ -420,6 +420,143 @@ class Authentication {
 				});
 		}
 	}
+
+	// Field: Findback
+	bindFindbackAccountField = (event: any) => {
+		this.findbackAccountField = event.target.value;
+	}
+
+	checkFindbackAccountField = () => {
+		this.findbackAccountFieldValid = true;
+	}
+
+	bindFindbackPasswordField = (event: any) => {
+		this.findbackPasswordField = event.target.value;
+	}
+
+	checkFindbackPasswordField = () => {
+		// 判断栏位内容是否符合条件
+		if (this.findbackPasswordField.length == 0) {
+			this.findbackPasswordFieldValid = true;
+		} else if (this.findbackPasswordField.length < 6 || this.findbackPasswordField.length > 20) {
+			this.findbackPasswordFieldValid = false;
+			this.findbackPasswordFieldTip = `密码长度需为6-20位，您提供了${this.findbackPasswordField.length}位 [○･｀Д´･ ○]！`;
+		} else if (!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.findbackPasswordField)) {
+			this.findbackPasswordFieldValid = false;
+			this.findbackPasswordFieldTip = `密码只能由英文字母、英文符号与数字组成 [○･｀Д´･ ○]！`;
+		} else {
+			this.findbackPasswordFieldValid = true;
+		}
+		// 为符合条件的情况修改提示文字
+		if (this.findbackPasswordFieldValid) {
+			this.findbackPasswordFieldTip = '长度为6-20位，可由英文字母、英文标点符号与数字组成';
+		}
+	}
+
+	bindFindbackQQField = (event: any) => {
+		this.findbackQQField = event.target.value;
+	}
+
+	checkFindbackQQField = () => {
+		this.findbackQQFieldValid = true;
+	}
+
+	bindFindbackVerificationField = (event: any) => {
+		this.findbackVerificationField = event.target.value;
+	}
+
+	checkFindbackVerificationField = () => {
+		this.findbackVerificationFieldValid = true;
+	}
+
+	bindFindbackCaptchaField = (event: any) => {
+		this.findbackCaptchaField = String(event.target.value).toUpperCase();
+	}
+
+	clearFindbackCaptchaField = () => {
+		this.findbackCaptchaField = '';
+	}
+
+	checkFindbackCaptchaField = () => {
+		this.findbackCaptchaFieldValid = true;
+	}
+
+	updateFindbackCaptchaCode = (code: string) => {
+		this.findbackCaptchaCode = code.toUpperCase();
+	}
+
+	findbackFinalCheck = () => {
+		this.findbackErrorMessage = '';
+		let available = true;
+		if (this.findbackAccountField.length == 0 || this.findbackPasswordField.length == 0 || this.findbackQQField.length == 0 || this.findbackVerificationField.length == 0 || this.findbackCaptchaField.length == 0) {
+			available = false;
+			if (this.findbackAccountField.length == 0) {
+				this.findbackAccountFieldValid = false;
+			}
+			if (this.findbackPasswordField.length == 0) {
+				this.findbackPasswordFieldValid = false;
+			}
+			if (this.findbackQQField.length == 0) {
+				this.findbackQQFieldValid = false;
+			}
+			if (this.findbackVerificationField.length == 0) {
+				this.findbackVerificationFieldValid = false;
+			}
+			if (this.findbackCaptchaField.length == 0) {
+				this.findbackCaptchaFieldValid = false;
+			}
+			this.findbackErrorMessage = '所有栏位都为必填栏位，已为您高亮显示空栏位';
+		} else if (!this.findbackPasswordFieldValid) {
+			available = false;
+			this.findbackErrorMessage = '新密码不符合密码格式要求';
+		} else if (this.findbackCaptchaField != this.findbackCaptchaCode) {
+			available = false;
+			this.findbackErrorMessage = '验证码不正确，已为您更换新的验证码，请重新输入';
+		} else if (
+			this.findbackAccountField.length < 6 ||
+			this.findbackAccountField.length > 16 ||
+			!/^[a-zA-Z][0-9a-zA-Z]{5,15}$/.test(this.findbackAccountField)
+		) {
+			available = false;
+			this.findbackErrorMessage = '账号不存在';
+		} else if (
+			this.findbackQQField.length > 20 ||
+			!/^[0-9]+$/.test(this.findbackQQField)
+		) {
+			available = false;
+			this.findbackErrorMessage = 'QQ账号不正确';
+		} else if (!/^[0-9]{6}$/.test(this.findbackVerificationField)) {
+			available = false;
+			this.findbackErrorMessage = '您需要先向自助客户支持人员申请认证码';
+		}
+		// 重置验证码
+		this.findbackCaptchaField = '';
+		this.updateFindbackCaptchaCode(generateCaptchaCode('findback-captcha-image'));
+		// 如果所有检测通过，则向服务器发起请求
+		if (available) {
+			axios.post(`${config.SERVER_API_URL_PREFIX}/auth/findback`, {
+				account: this.findbackAccountField,
+				password: this.findbackPasswordField,
+				qq: this.findbackQQField,
+				verificationCode: this.findbackVerificationField
+			})
+				.then(response => {
+					MainStore.updateLoaderLoading(true, '更新中', `正在为您更新密码`);
+					setTimeout(() => {
+						MainStore.updateLoaderLoading(false, '完成', `您的登录密码已更新完成，正在将您带到登录页面`);
+						this.resetAll();
+						this.updateAuthOpen(true);
+					}, 1500);
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.findbackErrorMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.findbackErrorMessage = error.response.data;
+					}
+				});
+		}
+	}
 }
 
 export default new Authentication();
