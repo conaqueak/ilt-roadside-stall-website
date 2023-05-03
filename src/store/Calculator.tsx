@@ -36,6 +36,32 @@ class Calculator {
     configurationCityOnly = true; // 配置板的仅限城内交接选项
 
     configurationConfirmAvailable = true; // 配置板的生成计划表按钮是否可用
+
+    // 配置板 Configuration
+    resetAllConfiguration = () => {
+        this.configurationJobId = 1; // 配置板的所选职业id（1 = 刻木匠，2 = 锻铁匠 ... 8 = 烹调师）
+        this.configurationJobName = '刻木匠'; // 配置板的所选职业名称
+
+        this.configurationLevelCurrent = 1; // 配置板的起始等级
+        this.configurationExpCurrent = 0; // 配置板的起始经验值
+        this.configurationExpToNextCurrent = 300; // 配置板的起始升级经验值
+        this.configurationLevelTarget = 90; // 配置板的目标等级
+        this.configurationExpTarget = '-'; // 配置板的目标经验值
+        this.configurationExpToNextTarget = '-'; // 配置板的目标升级经验值
+
+        this.configurationLogIgnore = true; // 是否忽略配置板的挑战笔记选项
+        this.configurationLogTimesProgress = 0; // 配置板的挑战笔记次数进度
+        this.configurationLogTypeProgress = 0; // 配置板的挑战笔记种类进度
+        this.configurationLogTypeIdCompletion = []; // 配置板的挑战笔记已完成种类id清单
+
+        this.configurationJobQuestAllRequired = true; // 配置板的是否需要计算所有职业任务选项
+        this.configurationJobQuestRequirement = []; // 配置板的所需计算的职业任务清单
+
+        this.configurationBeginner = false; // 配置板的新人优待加持选项
+        this.configurationCityOnly = true; // 配置板的仅限城内交接选项
+
+        this.configurationConfirmAvailable = true; // 配置板的生成计划表按钮是否可用
+    }
 }
 
 export default new Calculator();
