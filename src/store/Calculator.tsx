@@ -3,6 +3,8 @@ import variable from '../../variable.json';
 
 import DatasetStore from './Dataset';
 
+import deepCopy from "../utils/deepCopy";
+
 const jobReference = variable.JOB_REFERENCE;
 
 class Calculator {
@@ -175,6 +177,55 @@ class Calculator {
                 break;
             }
         }
+    }
+
+    updateConfigurationLogIgnore = (boolean?: boolean) => {
+        if (boolean == undefined) {
+            this.configurationLogIgnore = this.configurationLogIgnore ? false : true;
+        } else {
+            this.configurationLogIgnore = boolean;
+        }
+    }
+    bindConfigurationLogTimesProgress = (event: any) => {
+        let value = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (!value || value < 0) {
+            value = 0;
+        } else if (value > 20) {
+            value = 20;
+        }
+        this.configurationLogTimesProgress = value;
+        this.updateConfigurationLogTimesProgress();
+    }
+    updateConfigurationLogTimesProgress = () => {
+        if (this.configurationLogTimesProgress < this.configurationLogTypeIdCompletion.length) {
+            this.configurationLogTimesProgress = this.configurationLogTypeIdCompletion.length;
+        }
+    }
+    bindConfigurationLogTypeProgress = (event: any) => {
+        let value = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (!value || value < 0) {
+            value = 0;
+        } else if (value > 5) {
+            value = 5;
+        }
+        this.configurationLogTypeProgress = value;
+        this.updateConfigurationLogTypeProgress();
+    }
+    updateConfigurationLogTypeProgress = () => {
+        if (this.configurationLogTypeProgress < this.configurationLogTypeIdCompletion.length) {
+            this.configurationLogTypeProgress = this.configurationLogTypeIdCompletion.length;
+        }
+    }
+    updateConfigurationLogTypeIdCompletion = (id: number) => {
+        let completion = deepCopy(this.configurationLogTypeIdCompletion);
+        if (completion.includes(id)) {
+            completion.splice(completion.indexOf(id), 1);
+        } else {
+            completion.push(id);
+        }
+        this.configurationLogTypeIdCompletion = completion;
+        this.updateConfigurationLogTimesProgress();
+        this.updateConfigurationLogTypeProgress();
     }
 	
     clearConfigurationJobQuestRequirement = () => {
