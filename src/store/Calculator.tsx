@@ -1,4 +1,9 @@
 import { makeAutoObservable } from "mobx";
+import variable from '../../variable.json';
+
+import DatasetStore from './Dataset';
+
+const jobReference = variable.JOB_REFERENCE;
 
 class Calculator {
 	constructor() {
@@ -61,6 +66,128 @@ class Calculator {
         this.configurationCityOnly = true; // 配置板的仅限城内交接选项
 
         this.configurationConfirmAvailable = true; // 配置板的生成计划表按钮是否可用
+    }
+
+    updateConfigurationMode = (mode: string) => {
+        this.configurationMode = mode;
+        this.resetAllConfiguration();
+    }
+
+    updateConfigurationJob = (job: number) => {
+        this.configurationJobId = job;
+        for (let i in jobReference) {
+            if (job == jobReference[i][0]) {
+                this.configurationJobName = jobReference[i][1] as string;
+            }
+        }
+    }
+
+    bindConfigurationLevelCurrent = (event: any) => {
+        let value = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (!value || value < 1) {
+            value = 1;
+        } else if (value > this.configurationLevelTarget) {
+            value = this.configurationLevelTarget - 1;
+        }
+        this.configurationLevelCurrent = value;
+        this.updateConfigurationExpToNextCurrent();
+        this.updateConfigurationExpCurrent();
+        if (
+            this.configurationLevelCurrent >= 80
+        ) this.configurationBeginner = false;
+        if (
+            this.configurationLevelCurrent >= 50
+        ) this.configurationCityOnly = false;
+    }
+    bindConfigurationExpCurrent = (event: any) => {
+        let value = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (!value || value < 0) {
+            value = 0;
+        } else if (value >= this.configurationExpToNextCurrent) {
+            value = this.configurationExpToNextCurrent - 1;
+        }
+        this.configurationExpCurrent = value;
+    }
+    updateConfigurationExpCurrent = () => {
+        if (this.configurationExpCurrent >= this.configurationExpToNextCurrent) {
+            this.configurationExpCurrent = this.configurationExpToNextCurrent - 1;
+        }
+    }
+    updateConfigurationExpToNextCurrent = () => {
+        for (let i in DatasetStore.ParamGrow) {
+            if (DatasetStore.ParamGrow[i].level == this.configurationLevelCurrent) {
+                this.configurationExpToNextCurrent = DatasetStore.ParamGrow[i].to_next_exp;
+                break;
+            }
+        }
+    }
+
+    bindConfigurationLevelTarget = (event: any) => {
+        let value = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (!value) {
+            value = 1;
+        } else if (value > 90) {
+            value = 90;
+        }
+        this.configurationLevelTarget = value;
+        this.updateConfigurationExpToNextTarget();
+        this.updateConfigurationExpTarget();
+        this.clearConfigurationJobQuestRequirement();
+    }
+    checkonfigurationLevelTarget = () => {
+        if (this.configurationLevelTarget <= this.configurationLevelCurrent) {
+            this.configurationLevelTarget = this.configurationLevelCurrent + 1;
+        }
+        this.updateConfigurationExpToNextTarget();
+        this.updateConfigurationExpTarget();
+        this.clearConfigurationJobQuestRequirement();
+    }
+    bindConfigurationExpTarget = (event: any) => {
+        let value: string | number = Number(event.target.value.replace(/[^0-9]/g, ''));
+        if (this.configurationLevelTarget != 90) {
+            if (!value || value < 0) {
+                value = 0;
+            } else if (typeof this.configurationExpToNextTarget == 'number' && value >= this.configurationExpToNextTarget) {
+                value = this.configurationExpToNextTarget - 1;
+            }
+        } else {
+            value = '-';
+        }
+        this.configurationExpTarget = value;
+    }
+    updateConfigurationExpTarget = () => {
+        if (this.configurationLevelTarget == 90) {
+            this.configurationExpTarget = '-';
+        } else if (this.configurationExpTarget == '-') {
+            this.configurationExpTarget = 0;
+        } else if (this.configurationExpTarget >= this.configurationExpToNextTarget && typeof this.configurationExpToNextTarget == 'number') {
+            this.configurationExpTarget = this.configurationExpToNextTarget - 1;
+        }
+    }
+    updateConfigurationExpToNextTarget = () => {
+        for (let i in DatasetStore.ParamGrow) {
+            if (DatasetStore.ParamGrow[i].level == this.configurationLevelTarget) {
+                if (this.configurationLevelTarget == 90) {
+                    this.configurationExpToNextTarget = '-';
+                } else {
+                    this.configurationExpToNextTarget = DatasetStore.ParamGrow[i].to_next_exp;
+                }
+                break;
+            }
+        }
+    }
+	
+    clearConfigurationJobQuestRequirement = () => {
+        this.configurationJobQuestRequirement = [];
+        this.updateConfigurationConfirmAvailable();
+    }
+
+    updateConfigurationConfirmAvailable = () => {
+        if (!this.configurationJobQuestAllRequired && this.configurationJobQuestRequirement.length == 0) {
+            this.configurationConfirmAvailable = false;
+            return;
+        }
+        this.configurationConfirmAvailable = true;
     }
 }
 
