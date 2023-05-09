@@ -179,3 +179,154 @@ function getJobQuestList(jobId: number, jobQuestAllRequired: boolean, jobQuestRe
 
 	return questList;
 }
+
+export function getQuestList(paramObject: any) {
+	// 准备一个空数组存放任务清单
+	let questList: Array<any> = [];
+
+	// 从参数对象中解构函数参数
+	let { mode, jobId } = paramObject;
+
+	let totalExpCurrent;
+	let totalExpTarget;
+
+	let totalGilReward = 0;
+	let totalExpReward;
+	let totalAllowanceCost;
+
+	let globalLogIgnore;
+	let globalLogTimesProgress;
+	let globalLogTypeProgress;
+	let globalLogTypeIdCompletion;
+
+	// 判断当前计算模式
+	if (mode == 'job') {
+		// 计算模式为仅职业任务
+		questList = getJobQuestList(jobId, paramObject.jobQuestAllRequired, paramObject.jobQuestRequirement);
+		for (let i in questList) {
+			totalGilReward += questList[i].quest_gil_reward;
+		}
+	} else {
+		// 计算模式为仅理符任务或理符/职业任务组合
+		// 从参数对象中解构函数参数
+		let { levelCurrent,
+			expCurrent,
+			levelTarget,
+			expTarget,
+			logIgnore,
+			logTimesProgress,
+			logTypeProgress,
+			logTypeIdCompletion,
+			beginner,
+			cityOnly
+		} = paramObject;
+		// 准备若干个空变量储存理符/职业任务组合情况下需要使用到的参数
+		let jobQuestAllRequired: boolean;
+		let jobQuestRequirement: Array<any>;
+		let jobQuestList: any;
+		// 处理理符/职业任务组合独有参数
+		if (mode == 'leve-and-job') {
+			jobQuestAllRequired = paramObject.jobQuestAllRequired;
+			jobQuestRequirement = paramObject.jobQuestRequirement;
+			jobQuestList = getJobQuestList(jobId, paramObject.jobQuestAllRequired, paramObject.jobQuestRequirement);
+		}
+
+		totalExpCurrent = getTotalExpByLevel(levelCurrent) + expCurrent;
+		totalExpTarget = getTotalExpByLevel(levelTarget) + expTarget;
+
+		totalExpReward = 0;
+		totalAllowanceCost = 0;
+
+		const beginnerModifier = beginner ? 2 : 1;
+
+		while (totalExpCurrent < totalExpTarget) {
+			if (mode == 'leve-and-job' && jobQuestList.length > 0) {
+				if (levelCurrent >= jobQuestList[0].quest_level) {
+					totalGilReward += jobQuestList[0].quest_gil_reward;
+					totalExpReward += jobQuestList[0].quest_exp_reward * (levelCurrent < 80 ? beginnerModifier : 1);
+					jobQuestList[0].totalExpAfter = totalExpCurrent + jobQuestList[0].quest_exp_reward * (levelCurrent < 80 ? beginnerModifier : 1);
+					jobQuestList[0].totalExpAfterText = `${getLevelByTotalExp(jobQuestList[0].totalExpAfter)}级 ( ${getExpByTotalExp(jobQuestList[0].totalExpAfter).toLocaleString()} / ${getToNextExpByTotalExp(jobQuestList[0].totalExpAfter).toLocaleString()} )`;
+					questList.push(jobQuestList[0]);
+					totalExpCurrent += jobQuestList[0].quest_exp_reward * (levelCurrent < 80 ? beginnerModifier : 1);
+					levelCurrent = getLevelByTotalExp(totalExpCurrent);
+					expCurrent = getExpByTotalExp(totalExpCurrent);
+					jobQuestList.splice(0, 1);
+					continue;
+				}
+			}
+			let leveObject = getRecommendedLeve(jobId, totalExpCurrent, totalExpTarget, beginnerModifier, cityOnly);
+			// 计算交完当前理符任务之后的当前总经验值
+			// 并将多个连续出现的相同理符任务整合为一个
+			if (questList.length != 0 && questList[questList.length - 1].leve_id == leveObject.leve_id) {
+				questList[questList.length - 1].totalExpAfter += leveObject.leve_exp_reward * (1 + leveObject.repeatTimes) * 2 * (levelCurrent < 80 ? beginnerModifier : 1);
+				questList[questList.length - 1].totalExpAfterText = `${getLevelByTotalExp(questList[questList.length - 1].totalExpAfter)}级 ( ${getExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} / ${getToNextExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} )`;
+				questList[questList.length - 1].repeatTimes += leveObject.repeatTimes + 1;
+				questList[questList.length - 1].totalAllowanceCost++;
+			} else {
+				leveObject.itemQuality = 'hq';
+				leveObject.totalExpAfter = totalExpCurrent + leveObject.leve_exp_reward * (1 + leveObject.repeatTimes) * 2 * (levelCurrent < 80 ? beginnerModifier : 1);
+				leveObject.totalExpAfterText = `${getLevelByTotalExp(leveObject.totalExpAfter)}级 ( ${getExpByTotalExp(leveObject.totalExpAfter).toLocaleString()} / ${getToNextExpByTotalExp(leveObject.totalExpAfter).toLocaleString()} )`;
+				leveObject.totalAllowanceCost = 1;
+				questList.push(leveObject);
+			}
+			// 更新当前数据
+			totalGilReward += leveObject.leve_gil_reward * (1 + leveObject.repeatTimes) * 2;
+			totalExpReward += leveObject.leve_exp_reward * (1 + leveObject.repeatTimes) * 2 * (levelCurrent < 80 ? beginnerModifier : 1);
+			totalExpCurrent += leveObject.leve_exp_reward * (1 + leveObject.repeatTimes) * 2 * (levelCurrent < 80 ? beginnerModifier : 1);
+			levelCurrent = getLevelByTotalExp(totalExpCurrent);
+			expCurrent = getExpByTotalExp(totalExpCurrent);
+			totalAllowanceCost++;
+			// 更新完当前数据后，接下来是处理挑战笔记，仅在不忽略的情况下进行
+			if (!logIgnore) {
+				// 挑战笔记理符任务已完成种类
+				if (!logTypeIdCompletion.includes(leveObject.leve_type)) {
+					logTypeIdCompletion.push(leveObject.leve_type);
+					logTypeProgress++;
+					if (logTypeProgress == 5) {
+						totalGilReward += 1000;
+						totalExpReward += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+						questList[questList.length - 1].totalExpAfter += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+						questList[questList.length - 1].totalExpAfterText = `${getLevelByTotalExp(questList[questList.length - 1].totalExpAfter)}级 ( ${getExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} / ${getToNextExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} )`;
+						totalExpCurrent += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+						levelCurrent = getLevelByTotalExp(totalExpCurrent);
+						expCurrent = getExpByTotalExp(totalExpCurrent);
+					}
+				}
+				// 挑战笔记理符任务已完成次数
+				logTimesProgress++;
+				if (logTimesProgress == 20) {
+					totalExpReward += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+					questList[questList.length - 1].totalExpAfter += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+					questList[questList.length - 1].totalExpAfterText = `${getLevelByTotalExp(questList[questList.length - 1].totalExpAfter)}级 ( ${getExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} / ${getToNextExpByTotalExp(questList[questList.length - 1].totalExpAfter).toLocaleString()} )`;
+					totalExpCurrent += getLogRewardByTotalExp(totalExpCurrent) * (levelCurrent < 80 ? beginnerModifier : 1);
+					levelCurrent = getLevelByTotalExp(totalExpCurrent);
+					expCurrent = getExpByTotalExp(totalExpCurrent);
+				}
+			}
+		}
+
+		globalLogIgnore = logIgnore;
+		globalLogTypeProgress = logTypeProgress;
+		globalLogTimesProgress = logTimesProgress;
+		globalLogTypeIdCompletion = logTypeIdCompletion;
+	}
+
+	let object = {
+		questList: questList,
+		totalGilReward: totalGilReward
+	}
+
+	if (mode != 'job') {
+		Object.assign(object, {
+			totalAllowanceCost: totalAllowanceCost,
+			totalExpReward: totalExpReward,
+			totalExpOverflow: totalExpCurrent - totalExpTarget,
+			logTypeProgress: globalLogTypeProgress > 5 ? 5 : globalLogTypeProgress,
+			logTimesProgress: globalLogTimesProgress > 20 ? 20 : globalLogTimesProgress,
+			logTypeIdCompletion: globalLogTypeIdCompletion
+		});
+	}
+
+	// console.log(object);
+	return object;
+}
