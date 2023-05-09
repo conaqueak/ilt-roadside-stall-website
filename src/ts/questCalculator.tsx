@@ -1,6 +1,10 @@
+import variable from '../../variable.json';
+
 import DatasetStore from '../store/Dataset';
 
 import deepCopy from '../utils/deepCopy';
+
+const jobQuestReference = variable.JOB_QUEST_REFERENCE;
 
 function getLevelByTotalExp(totalExp: number) {
 	for (let i in DatasetStore.ParamGrow) {
@@ -118,4 +122,60 @@ function getRecommendedLeve(jobId: number, totalExpCurrent: number, totalExpTarg
 	}
 
 	return leveObject;
+}
+
+function getJobQuestList(jobId: number, jobQuestAllRequired: boolean, jobQuestRequirement: Array<any>) {
+	let questList: Array<any> = [];
+
+	// 深拷贝一份jobQuestRequirement，以免误改源数据
+	jobQuestRequirement = deepCopy(jobQuestRequirement);
+
+	// 从DatasetStore中深拷贝一份Quest对象，以免误改源数据
+	const questDataset = deepCopy(DatasetStore.Quest);
+
+	// 判断是否启用了全任务需求
+	if (jobQuestAllRequired) {
+		// 遍历参照中的每一个任务
+		for (let i in jobQuestReference) {
+			// 从数据集中找到对应的任务
+			for (let j in questDataset) {
+				if (
+					jobQuestReference[i][0] == questDataset[j].quest_level &&
+					((jobQuestReference[i][1] && questDataset[j].quest_item_id_1 != 0) ||
+						(!jobQuestReference[i][1] && questDataset[j].quest_item_id_1 == 0)) &&
+					jobId == questDataset[j].job_id
+				) {
+					// 找到任务后将任务对象从数据集中取出然后放进任务清单
+					questList.push(questDataset[j]);
+					break;
+				}
+			}
+		}
+	} else {
+		// 遍历参照中的每一个任务
+		for (let i in jobQuestReference) {
+			// 寻找是否有需求清单中的任务
+			for (let j in jobQuestRequirement) {
+				// 如果有，则开始处理当前任务
+				if (jobQuestReference[i][0] == jobQuestRequirement[j][0] && jobQuestReference[i][1] == jobQuestRequirement[j][1]) {
+					// 从数据集中找到对应的任务
+					for (let k in questDataset) {
+						if (
+							jobQuestReference[i][0] == questDataset[k].quest_level &&
+							((jobQuestReference[i][1] && questDataset[k].quest_item_id_1 != 0) ||
+								(!jobQuestReference[i][1] && questDataset[k].quest_item_id_1 == 0)) &&
+							jobId == questDataset[k].job_id
+						) {
+							// 找到任务后将任务对象从数据集中取出然后放进任务清单
+							questList.push(questDataset[k]);
+							break;
+						}
+					}
+					break;
+				}
+			}
+		}
+	}
+
+	return questList;
 }
