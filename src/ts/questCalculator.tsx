@@ -330,3 +330,76 @@ export function getQuestList(paramObject: any) {
 	// console.log(object);
 	return object;
 }
+
+// 获取单样物品占用空间
+function getStorageSpaceByItem(id: number, amount: number): any {
+	for (let i in DatasetStore.Item) {
+		if (id == DatasetStore.Item[i].item_id) {
+			return Math.ceil(amount / DatasetStore.Item[i].item_stack_size);
+		}
+	}
+}
+
+// 获取任务清单的总占用空间
+export function getStorageSpaceByQuestList(questList: Array<any>) {
+	let storageSpace = 0;
+	const itemList = getItemListByQuestList(questList);
+
+	for (let i in itemList) {
+		storageSpace += getStorageSpaceByItem(itemList[i].id, itemList[i].amount);
+	}
+
+	return storageSpace;
+}
+
+// 从任务清单获取物品清单
+function getItemListByQuestList(questList: Array<any>) {
+	let itemList: Array<any> = [];
+
+	for (let i in questList) {
+		if ('leve_item_id' in questList[i]) {
+			const itemObject = new Object({
+				id: questList[i].leve_item_id,
+				amount: questList[i].leve_item_amount * (1 + questList[i].repeatTimes),
+				displayAmount: questList[i].leve_item_amount * (1 + questList[i].repeatTimes),
+				quality: 'hq'
+			});
+			itemList = insertItemObjectIntoItemList(itemObject, itemList);
+		} else {
+			for (let j = 1; j <= 4; j++) {
+				if (questList[i][`quest_item_id_${j}`] == 0) break;
+				const itemObject = new Object({
+					id: questList[i][`quest_item_id_${j}`],
+					amount: questList[i][`quest_item_amount_${j}`],
+					displayAmount: questList[i][`quest_item_amount_${j}`],
+					quality: questList[i][`quest_item_hq_${j}`] ? 'hq' : 'nq'
+				});
+				itemList = insertItemObjectIntoItemList(itemObject, itemList);
+			}
+		}
+	}
+
+	return itemList;
+}
+
+// 将物品对象插入至物品清单
+function insertItemObjectIntoItemList(itemObject: any, itemList: any) {
+	let itemObjectCopy = deepCopy(itemObject);
+	let itemListCopy = deepCopy(itemList);
+
+	if (itemListCopy.length == 0) {
+		itemListCopy.push(itemObjectCopy);
+	} else {
+		for (let i in itemListCopy) {
+			if (itemListCopy[i].id == itemObjectCopy.id && itemListCopy[i].quality == itemObjectCopy.quality) {
+				itemListCopy[i].amount += itemObjectCopy.amount;
+				itemListCopy[i].displayAmount = itemListCopy[i].amount;
+				break;
+			} else if (Number(i) == itemListCopy.length - 1) {
+				itemListCopy.push(itemObjectCopy);
+			}
+		}
+	}
+
+	return itemListCopy;
+}
