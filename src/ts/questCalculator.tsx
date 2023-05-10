@@ -1,3 +1,5 @@
+import { saveAs } from 'file-saver';
+
 import variable from '../../variable.json';
 
 import DatasetStore from '../store/Dataset';
@@ -5,6 +7,7 @@ import DatasetStore from '../store/Dataset';
 import deepCopy from '../utils/deepCopy';
 
 const jobQuestReference = variable.JOB_QUEST_REFERENCE;
+const jobReference = variable.JOB_REFERENCE;
 
 function getLevelByTotalExp(totalExp: number) {
 	for (let i in DatasetStore.ParamGrow) {
@@ -402,4 +405,33 @@ function insertItemObjectIntoItemList(itemObject: any, itemList: any) {
 	}
 
 	return itemListCopy;
+}
+
+// 将任务清导出为Lisbeth文件
+export function exportQuestListAsLisbeth(questList: Array<any>, jobId: number, note: string) {
+	let itemList: Array<any> = getItemListByQuestList(questList);
+
+	let result: Array<any> = [];
+	let jobNameChinese: any, jobNameEnglish;
+	for (let i in jobReference) {
+		if (jobReference[i][0] == jobId) {
+			jobNameChinese = jobReference[i][1];
+			jobNameEnglish = jobReference[i][2];
+			break;
+		}
+	}
+	for (let i = 0; i < itemList.length; i++) {
+		const object = {
+			Id: i + 1,
+			Item: itemList[i].id,
+			Amount: itemList[i].amount,
+			Enabled: true,
+			Type: jobNameEnglish,
+			QuickSynth: itemList[i].quality == 'hq' ? false : true
+		}
+		result.push(JSON.stringify(object));
+	}
+
+	const blob = new Blob([`[${result.join(',')}]`], { type: "text/plain;charset=utf-8" });
+	saveAs(blob, `[凍檸茶路邊攤] Lisbeth订单：${jobNameChinese}（${note}）.json`);
 }
