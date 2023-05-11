@@ -4,9 +4,11 @@ import variable from '../../variable.json';
 import DatasetStore from './Dataset';
 
 import deepCopy from "../utils/deepCopy";
+import * as questCalculator from '../ts/questCalculator';
 
 const jobReference = variable.JOB_REFERENCE;
 const jobQuestReference = variable.JOB_QUEST_REFERENCE;
+const leveQuestTypeReference = variable.LEVE_QUEST_TYPE_REFERENCE;
 
 class Calculator {
 	constructor() {
@@ -283,12 +285,131 @@ class Calculator {
 		this.updateConfigurationConfirmAvailable();
 	}
 
+	updateConfigurationBeginner = (boolean?: boolean) => {
+		if (this.configurationLevelCurrent >= 80) return false;
+		if (boolean == undefined) {
+			this.configurationBeginner = this.configurationBeginner ? false : true;
+		} else {
+			this.configurationBeginner = boolean;
+		}
+	}
+	updateConfigurationCityOnly = (boolean?: boolean) => {
+		if (this.configurationLevelCurrent >= 50) return false;
+		if (boolean == undefined) {
+			this.configurationCityOnly = this.configurationCityOnly ? false : true;
+		} else {
+			this.configurationCityOnly = boolean;
+		}
+	}
+
 	updateConfigurationConfirmAvailable = () => {
 		if (!this.configurationJobQuestAllRequired && this.configurationJobQuestRequirement.length == 0) {
 			this.configurationConfirmAvailable = false;
 			return;
 		}
 		this.configurationConfirmAvailable = true;
+	}
+
+	generateSchedule = () => {
+		// 准备参数对象，先放置公共参数
+		let paramObject = {
+			mode: this.configurationMode,
+			jobId: this.configurationJobId
+		}
+
+		// 为 leve 和 leve-and-job 添加独有参数
+		if (this.configurationMode != 'job') {
+			Object.assign(paramObject, {
+				levelCurrent: this.configurationLevelCurrent,
+				expCurrent: this.configurationExpCurrent,
+				levelTarget: this.configurationLevelTarget,
+				expTarget: typeof this.configurationExpTarget == 'string' ? 0 : this.configurationExpTarget,
+				logIgnore: this.configurationLogIgnore,
+				logTimesProgress: this.configurationLogTimesProgress,
+				logTypeProgress: this.configurationLogTypeProgress,
+				logTypeIdCompletion: deepCopy(this.configurationLogTypeIdCompletion),
+				beginner: this.configurationBeginner,
+				cityOnly: this.configurationCityOnly
+			})
+		}
+
+		// 为 job 和 leve-and-job 添加独有参数
+		if (this.configurationMode != 'leve') {
+			Object.assign(paramObject, {
+				jobQuestAllRequired: this.configurationJobQuestAllRequired,
+				jobQuestRequirement: this.configurationJobQuestRequirement
+			})
+		}
+
+		// 开始计算
+		this.scheduleQuestObject = questCalculator.getQuestList(paramObject);
+		this.updateScheduleInformation();
+		this.updateDisplayComponent('Schedule');
+	}
+
+	// 计划表 Schedule
+	scheduleQuestObject: any;
+	scheduleQuestList: Array<any> = [];
+
+	scheduleOrderType = ''; // 计划表中的订单类型
+	scheduleJobName = ''; // 计划表中的对象职业名称
+	scheduleTotalGilReward = 0; // 计划表中的总金币奖励
+	scheduleStorageSpace = 0; // 计划表中的占用空间
+	scheduleAllowanceCost = 0; // 计划表中的理符任务受理限额
+	scheduleLevelCurrent = ''; // 计划表中的起始等级
+	scheduleLevelTarget = ''; // 计划表中的目标等级
+	scheduleTotalExpReward = 0; // 计划表中的总经验值奖励
+	scheduleTotalExpOverflow = 0; // 计划表中的总经验值溢出
+	scheduleLogTypeProgress = 0; // 计划表中的挑战笔记种类进度
+	scheduleLogTimesProgress = 0; // 计划表中的挑战笔记次数进度
+	scheduleLogTypeNameCompletion: any = []; // 计划表中的挑战笔记已完成种类
+
+	updateScheduleInformation = () => {
+		// scheduleQuestList
+		this.scheduleQuestList = this.scheduleQuestObject.questList;
+		// scheduleOrderType
+		if (this.configurationMode == 'leve') {
+			this.scheduleOrderType = '理符任务独立包';
+		} else if (this.configurationMode == 'job') {
+			this.scheduleOrderType = '职业任务独立包';
+		} else {
+			this.scheduleOrderType = '理符/职业任务组合包';
+		}
+		// scheduleJobName
+		this.scheduleJobName = this.configurationJobName;
+		// scheduleGilReward
+		this.scheduleTotalGilReward = this.scheduleQuestObject.totalGilReward;
+		// scheduleStorageSpace
+		this.scheduleStorageSpace = questCalculator.getStorageSpaceByQuestList(this.scheduleQuestList);
+		// scheduleAllowanceCost
+		this.scheduleAllowanceCost = this.scheduleQuestObject.totalAllowanceCost;
+		// scheduleLevelCurrent
+		this.scheduleLevelCurrent = `${this.configurationLevelCurrent}级 (${this.configurationExpCurrent.toLocaleString()}/${this.configurationExpToNextCurrent.toLocaleString()})`;
+		// scheduleLevelTarget
+		if (this.configurationLevelTarget == 90) {
+			this.scheduleLevelTarget = `${this.configurationLevelTarget}级 (-/-)`;
+		} else {
+			this.scheduleLevelTarget = `${this.configurationLevelTarget}级 (${this.configurationExpTarget.toLocaleString()}/${this.configurationExpToNextTarget.toLocaleString()})`;
+		}
+		// scheduleTotalExpReward
+		this.scheduleTotalExpReward = this.scheduleQuestObject.totalExpReward;
+		// scheduleTotalExpOverflow
+		this.scheduleTotalExpOverflow = this.scheduleQuestObject.totalExpOverflow;
+		// scheduleLogTypeProgress
+		this.scheduleLogTypeProgress = this.scheduleQuestObject.logTypeProgress;
+		// scheduleLogTimesProgress
+		this.scheduleLogTimesProgress = this.scheduleQuestObject.logTimesProgress;
+		// scheduleLogTypeNameCompletion
+		let completion = [];
+		for (let i in this.scheduleQuestObject.logTypeIdCompletion) {
+			for (let j in leveQuestTypeReference) {
+				if (this.scheduleQuestObject.logTypeIdCompletion[i] == leveQuestTypeReference[j][0]) {
+					completion.push(leveQuestTypeReference[j][1]);
+					break;
+				}
+			}
+		}
+		this.scheduleLogTypeNameCompletion = completion;
 	}
 }
 
