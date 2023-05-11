@@ -9,6 +9,7 @@ import * as questCalculator from '../ts/questCalculator';
 const jobReference = variable.JOB_REFERENCE;
 const jobQuestReference = variable.JOB_QUEST_REFERENCE;
 const leveQuestTypeReference = variable.LEVE_QUEST_TYPE_REFERENCE;
+const productTypeReference = variable.PRODUCT_TYPE_REFERENCE;
 
 class Calculator {
 	constructor() {
@@ -410,6 +411,19 @@ class Calculator {
 			}
 		}
 		this.scheduleLogTypeNameCompletion = completion;
+	}
+	exportScheduleQuestListAsLisbeth = () => {
+		let note = '';
+		for (let i in productTypeReference) {
+			if (this.configurationMode == productTypeReference[i][0]) {
+				note = productTypeReference[i][1];
+				break;
+			}
+		}
+		if (this.configurationMode != 'job') {
+			note += ` ${this.configurationLevelCurrent}→${this.configurationLevelTarget}级`;
+		}
+		questCalculator.exportQuestListAsLisbeth(this.scheduleQuestList, this.configurationJobId, note);
 	}
 }
 
