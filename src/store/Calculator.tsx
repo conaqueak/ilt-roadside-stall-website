@@ -1,4 +1,7 @@
 import { makeAutoObservable } from "mobx";
+import axios from "axios";
+
+import config from '../../config.json';
 import variable from '../../variable.json';
 
 import DatasetStore from './Dataset';
@@ -424,6 +427,92 @@ class Calculator {
 			note += ` ${this.configurationLevelCurrent}→${this.configurationLevelTarget}级`;
 		}
 		questCalculator.exportQuestListAsLisbeth(this.scheduleQuestList, this.configurationJobId, note);
+	}
+
+	// 订单选择
+	selectionSearchResult: Array<any> = [];
+
+	updateSelectionSearchResult = (orderId: string = '') => {
+		axios.post(`${config.SERVER_API_URL_PREFIX}/transaction/get_order_list`, {
+			orderId: orderId
+		})
+			.then(response => {
+				this.selectionSearchResult = response.data;
+				// console.log(response.data);
+			})
+			.catch(error => {
+				console.log(error);
+			});
+	}
+
+	generateScheduleForOrder = async (object: any) => {
+		this.configurationMode = object.type;
+		this.configurationJobId = object.job_id;
+
+		if (this.configurationMode != 'job') {
+			this.configurationLevelCurrent = object.level_current;
+			this.configurationExpCurrent = object.exp_current;
+			this.configurationLevelTarget = object.level_target;
+			this.configurationExpTarget = object.exp_target;
+			this.configurationLogIgnore = object.log_ignore == 1 ? true : false;
+			this.configurationLogTimesProgress = object.log_times_progress;
+			this.configurationLogTypeProgress = object.log_type_progress;
+			let logTypeIdCompletion = String(object.log_type_id_completed_list).split(',');
+			let newLogTypeIdCompletion = [];
+			for (let i in logTypeIdCompletion) {
+				newLogTypeIdCompletion.push(Number(logTypeIdCompletion[i]));
+			}
+			this.configurationLogTypeIdCompletion = newLogTypeIdCompletion;
+			this.configurationBeginner = object.beginner_effect == 1 ? true : false;
+			this.configurationCityOnly = object.city_only == 1 ? true : false;
+		}
+
+		if (this.configurationMode != 'leve') {
+			this.configurationJobQuestAllRequired = object.job_quest_require_all == 1 ? true : false;
+			let jobQuestRequirement = [];
+			for (let i in object.job_quest_requirement_list) {
+				jobQuestRequirement.push([object.job_quest_requirement_list[i].level, object.job_quest_requirement_list[i].itemRequired]);
+			}
+			this.configurationJobQuestRequirement = jobQuestRequirement;
+		}
+
+		// 开始计算
+		await this.generateSchedule();
+		await axios.post(`${config.SERVER_API_URL_PREFIX}/transaction/upload_schedule`, {
+			schedule: JSON.stringify(this.scheduleQuestList),
+			productId: object.product_id
+		})
+			.then(response => {
+				// console.log(response);
+			})
+			.catch(error => {
+				console.log(error);
+			})
+	}
+
+	updateOrderStatus = (orderId: string) => {
+		axios.post(`${config.SERVER_API_URL_PREFIX}/transaction/update_order_status`, {
+			orderId: orderId
+		})
+			.then(response => {
+				// console.log(response);
+			})
+			.catch(error => {
+				console.log(error);
+			})
+	}
+
+	updateProductStatus = (productId: string) => {
+		axios.post(`${config.SERVER_API_URL_PREFIX}/transaction/update_product_status`, {
+			productId: productId
+		})
+			.then(response => {
+				// console.log(response);
+				this.updateSelectionSearchResult();
+			})
+			.catch(error => {
+				console.log(error);
+			})
 	}
 }
 
