@@ -1,5 +1,7 @@
 import { makeAutoObservable } from "mobx";
 
+import deepCopy from "../utils/deepCopy";
+
 class ShoppingBag {
 	constructor() {
 		makeAutoObservable(this, {}, { autoBind: true });
@@ -37,6 +39,155 @@ class ShoppingBag {
 
 	url = '';
 	navigateTrigger = true;
+
+	triggerNavigation = () => {
+		this.navigateTrigger = this.navigateTrigger ? false : true;
+	}
+
+	// RESET
+	resetSelected = () => {
+		this.productSelected = []; // 已选中的商品
+		this.productPriceSelected = 0; // 已选中的商品总价
+	}
+
+	updateLocalStorage = () => {
+		// if(this.productList.length == 0) {
+		//     localStorage.setItem('shopping-bag', '[]');
+		// } else {
+		//     localStorage.setItem('shopping-bag', JSON.stringify(this.productList));
+		// }
+	}
+
+	updateProductList = () => {
+		if (localStorage.length == 0) {
+			this.productList = [];
+		} else {
+			const shoppingBag: any = localStorage.getItem('shopping-bag');
+			let newShoppingBag = JSON.parse(shoppingBag);
+			this.productList = newShoppingBag;
+		}
+		this.updateLocalStorage();
+		this.updateSelectAllButtonAvailable();
+		this.updateRemoveAllButtonAvailable();
+	}
+
+	updateProductSelected = (product: any) => {
+		let newSelected = deepCopy(this.productSelected);
+		if (newSelected.length) {
+			for (let i = 0; i < newSelected.length; i++) {
+				if (i != newSelected.length - 1) {
+					if (newSelected[i].orderId == product.orderId) {
+						newSelected.splice(i, 1);
+						break;
+					}
+				} else {
+					if (newSelected[i].orderId == product.orderId) {
+						newSelected.splice(i, 1);
+						break;
+					} else {
+						newSelected.push(product);
+						break;
+					}
+				}
+			}
+		} else {
+			newSelected.push(product);
+		}
+		this.productSelected = newSelected;
+		this.updateProductPriceSelected();
+		this.updateRemoveSelectedButtonAvailable();
+		this.updateSubmitButtonAvailable();
+	}
+
+	updateProductPriceSelected = () => {
+		const list = deepCopy(this.productSelected);
+		let price = 0;
+		for (let i = 0; i < list.length; i++) {
+			price += list[i].price;
+		}
+		this.productPriceSelected = price;
+	}
+
+	// Button
+	updateSelectAllButtonAvailable = () => {
+		if (this.productList.length != 0) {
+			this.selectAllButtonAvailable = true;
+			if (this.productList.length == this.productSelected.length) {
+				this.selectAllButtonText = '全不选';
+			} else {
+				this.selectAllButtonText = '全选';
+			}
+		} else {
+			this.selectAllButtonAvailable = false;
+		}
+	}
+
+	selectAllProduct = () => {
+		const list = deepCopy(this.productList);
+		this.productSelected = list;
+		this.updateProductPriceSelected();
+		this.updateRemoveSelectedButtonAvailable();
+		this.updateSubmitButtonAvailable();
+	}
+
+	deselectAllProduct = () => {
+		this.productSelected = [];
+		this.updateProductPriceSelected();
+		this.updateRemoveSelectedButtonAvailable();
+		this.updateSubmitButtonAvailable();
+	}
+
+	updateRemoveSelectedButtonAvailable = () => {
+		if (this.productSelected.length != 0) {
+			this.removeSelectedButtonAvailable = true;
+		} else {
+			this.removeSelectedButtonAvailable = false;
+		}
+	}
+
+	removeSelectedProduct = () => {
+		const selected = deepCopy(this.productSelected);
+		let list = deepCopy(this.productList);
+		for (let i = 0; i < selected.length; i++) {
+			for (let j = 0; j < list.length; j++) {
+				if (selected[i].orderId == list[j].orderId) {
+					list.splice(j, 1);
+					break;
+				}
+			}
+		}
+		this.productList = list;
+		this.productSelected = [];
+		this.updateLocalStorage();
+		this.updateSelectAllButtonAvailable();
+		this.updateRemoveAllButtonAvailable();
+		this.updateProductPriceSelected();
+		this.updateRemoveSelectedButtonAvailable();
+		this.updateSubmitButtonAvailable();
+	}
+
+	updateRemoveAllButtonAvailable = () => {
+		if (this.productList.length != 0) {
+			this.removeAllButtonAvailable = true;
+		} else {
+			this.removeAllButtonAvailable = false;
+		}
+	}
+
+	removeAllProduct = () => {
+		this.productList = [];
+		this.productSelected = [];
+		this.productPriceSelected = 0;
+		this.updateLocalStorage();
+	}
+
+	updateSubmitButtonAvailable = () => {
+		if (this.productSelected.length != 0) {
+			this.submitButtonAvailable = true;
+		} else {
+			this.submitButtonAvailable = false;
+		}
+	}
 }
 
 export default new ShoppingBag();
