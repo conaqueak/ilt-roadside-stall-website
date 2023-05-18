@@ -1,5 +1,8 @@
 import { makeAutoObservable } from "mobx";
 
+import ProfileStore from './Profile';
+
+import capitalize from "../utils/capitalize";
 import deepCopy from "../utils/deepCopy";
 
 class ShoppingBag {
@@ -187,6 +190,88 @@ class ShoppingBag {
 		} else {
 			this.submitButtonAvailable = false;
 		}
+	}
+
+	// CHECK OUT
+	updateCollectOptions = (value?: string) => {
+		if (value != undefined) {
+			this.collectOptions = value;
+		} else {
+			this.collectOptions = this.collectOptions == 'Pickup' ? 'Delivery' : 'Pickup';
+		}
+	}
+
+	bindRecipientName = (event: any) => {
+		this.recipientName = event.target.value;
+	}
+
+	checkRecipientName = () => {
+		const name = capitalize(this.recipientName);
+		if (name.length > 6) {
+			this.recipientName = name.substring(0, 6);
+		} else {
+			this.recipientName = name;
+		}
+	}
+
+	updateRecipientServer = (value: any) => {
+		this.recipientServer = value;
+	}
+
+	updateRecipientServerDropdownOpen = (boolean?: boolean) => {
+		if (boolean != undefined) {
+			this.recipientServerDropdownOpen = boolean;
+		} else {
+			this.recipientServerDropdownOpen = this.recipientServerDropdownOpen ? false : true;
+		}
+	}
+
+	updateDeliverServer = (value: any) => {
+		this.deliveryServer = value;
+	}
+
+	updateDeliverServerDropdownOpen = (boolean?: boolean) => {
+		if (boolean != undefined) {
+			this.deliveryServerDropdownOpen = boolean;
+		} else {
+			this.deliveryServerDropdownOpen = this.deliveryServerDropdownOpen ? false : true;
+		}
+	}
+
+	updateDeliverAddress = (value: any) => {
+		this.deliveryAddress = value;
+	}
+
+	updateDeliverAddressDropdownOpen = (boolean?: boolean) => {
+		if (boolean != undefined) {
+			this.deliveryAddressDropdownOpen = boolean;
+		} else {
+			this.deliveryAddressDropdownOpen = this.deliveryAddressDropdownOpen ? false : true;
+		}
+	}
+
+	bindOrderComment = (event: any) => {
+		this.orderComment = event.target.value;
+	}
+
+	bindPointsConsume = (event: any) => {
+		let value = event.target.value;
+		value = Number(value.replace(/[^0-9]/g, ''));
+		if (value == null) {
+			value = 0;
+		} else {
+			if (value > this.productPriceSelected) {
+				value = this.productPriceSelected;
+			}
+			if (value > ProfileStore.latestProfile.points) {
+				value = ProfileStore.latestProfile.points;
+			}
+		}
+		this.pointsConsume = value;
+	}
+
+	resetPointsConsume = () => {
+		this.pointsConsume = 0;
 	}
 }
 
