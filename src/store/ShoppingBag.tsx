@@ -1,9 +1,15 @@
 import { makeAutoObservable } from "mobx";
+import axios from "axios";
 
+import config from '../../config.json';
+
+import MainStore from './Main';
 import ProfileStore from './Profile';
 
 import capitalize from "../utils/capitalize";
 import deepCopy from "../utils/deepCopy";
+import generateCaptchaCode from "../utils/captchaCode";
+import { getJWTDecodedFromLocalStorage } from "../utils/localStorage";
 
 class ShoppingBag {
 	constructor() {
@@ -272,6 +278,75 @@ class ShoppingBag {
 
 	resetPointsConsume = () => {
 		this.pointsConsume = 0;
+	}
+
+	// Captcha
+	bindCheckoutCaptchaField = (event: any) => {
+		this.checkoutCaptchaField = String(event.target.value).toUpperCase();
+	}
+
+	clearCheckoutCaptchaField = () => {
+		this.checkoutCaptchaField = '';
+	}
+
+	updateCheckoutCaptchaCode = (code: string) => {
+		this.checkoutCaptchaCode = code.toUpperCase();
+	}
+
+	checkoutFinalCheck = async () => {
+		this.checkoutResponseMessage = '';
+		let available = true;
+		if (this.recipientName == '') {
+			available = false;
+			this.checkoutResponseMessage = '您需要先填写收件人角色名称';
+		} else if (this.recipientServer == '') {
+			available = false;
+			this.checkoutResponseMessage = '您需要选择收件人归属服务器';
+		} else if (this.collectOptions == 'Delivery' && this.deliveryServer == '') {
+			available = false;
+			this.checkoutResponseMessage = '您需要选择收件服务器';
+		} else if (this.collectOptions == 'Delivery' && this.deliveryAddress == '') {
+			available = false;
+			this.checkoutResponseMessage = '您需要选择收件地址';
+		} else if (this.checkoutCaptchaField != this.checkoutCaptchaCode) {
+			available = false;
+			this.checkoutResponseMessage = '验证码不正确，已为您更换新的验证码，请重新输入';
+		}
+		// 重置验证码
+		this.clearCheckoutCaptchaField();
+		this.updateCheckoutCaptchaCode(generateCaptchaCode('checkout-captcha-image'));
+		// 所有检测通过，则向服务器发送请求
+		if (available) {
+			const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+			const userId = jwtDecoded == null ? '' : jwtDecoded.id;
+			await axios.post(`${config.SERVER_API_URL_PREFIX}/transaction/checkout`, {
+				userId: userId,
+				productList: this.productSelected,
+				collectOptions: this.collectOptions,
+				recipientName: this.recipientName,
+				recipientServer: this.recipientServer,
+				deliveryServer: this.deliveryServer,
+				deliveryAddress: this.deliveryAddress,
+				orderComment: this.orderComment,
+				pointsConsume: this.pointsConsume
+			})
+				.then(response => {
+					MainStore.updateLoaderLoading(true, '结算中', '正在为您提交您的订单');
+					setTimeout(() => {
+						this.removeSelectedProduct();
+						this.url = `/query/${response.data.orderId}`;
+						this.triggerNavigation();
+						MainStore.updateLoaderLoading(false, '完成', '已为您完成提交，正在为您跳转到订单页面');
+					}, 1500);
+				})
+				.catch(error => {
+					if (error.code == 'ERR_NETWORK') {
+						this.checkoutResponseMessage = '您的网络连接可能断开了或服务器未启动';
+					} else {
+						this.checkoutResponseMessage = error.response.data;
+					}
+				});
+		}
 	}
 }
 
