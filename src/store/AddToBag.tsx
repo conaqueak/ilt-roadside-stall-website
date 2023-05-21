@@ -101,6 +101,59 @@ class Customization {
 		this.beginnerStepNumber = 0; // “新人优待设定”所处的步骤顺序数字
 		this.cityonlyStepNumber = 0; // “城内交接设定”所处的步骤顺序数字
 	}
+
+	// Order
+	updateOrderType = (type: string) => {
+		this.orderType = type;
+	}
+
+	updateOrderMode = (mode: string) => {
+		this.orderMode = mode;
+	}
+
+	// StepNumber
+	updateStepNumber = () => {
+		this.resetStepNumber();
+
+		let i = 1;
+
+		this.jobStepNumber = i;
+		i++;
+
+		if (this.orderType != 'job' && this.orderMode == 'customization') {
+			this.levelStepNumber = i;
+			i++;
+		}
+
+		if (this.orderType == 'job' && this.orderMode == 'customization' && this.jobIdSelected != 0) {
+			this.jobQuestRequirementStepNumber = i;
+			i++;
+		}
+
+		if (this.orderType == 'leve-and-job' && this.jobIdSelected != 0) {
+			this.jobQuestCompletionStepNumber = i;
+			i++;
+		}
+
+		if (this.orderType != 'job' && this.orderMode == 'customization') {
+			this.logStepNumber = i;
+			i++;
+		}
+
+		if (this.orderType != 'job') {
+			if (this.levelCurrent < 80) {
+				this.beginnerStepNumber = i;
+				i++;
+			}
+		}
+
+		if (this.orderType != 'job' && this.orderMode == 'customization') {
+			if (this.levelCurrent < 50) {
+				this.cityonlyStepNumber = i;
+				i++;
+			}
+		}
+	}
 }
 
 export default new Customization();
