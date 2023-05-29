@@ -8,9 +8,12 @@ import {
 } from 'react-router-dom';
 import { observer } from 'mobx-react';
 
+// Components: Layout
+import Layout from './components/Layout';
+
 const router = createBrowserRouter(
 	createRoutesFromElements(
-		<Route path="/" element={<div />}>
+		<Route path="/" element={<Layout />}>
 			<Route path="*" element={<Navigate to="/" />} />
 			<Route path="/" element={<div />} />
 		</Route>
