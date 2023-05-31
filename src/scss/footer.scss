@@ -1,0 +1,59 @@
+#component-footer {
+	>.container {
+		display: flex;
+		flex-direction: column;
+
+		>.author {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 2rem 0;
+			background-color: rgb(95, 95, 95);
+
+			div {
+				color: #EEEEEE;
+			}
+
+			div:last-child {
+				margin-top: 1rem;
+			}
+		}
+
+		>.extra {
+			height: 20rem;
+			padding: 2rem;
+			background-color: rgb(70, 70, 70);
+			display: flex;
+			justify-content: space-evenly;
+			align-items: center;
+			color: #EEEEEE;
+
+			>.label {
+				display: flex;
+				justify-content: flex-end;
+				flex-wrap: wrap;
+				width: 40%;
+
+				img {
+					height: 4rem;
+					width: auto;
+					margin: .5rem;
+				}
+			}
+
+			>.line {
+				height: 90%;
+				width: auto;
+				border: 1px solid rgb(118, 118, 118);
+			}
+
+			>.text {
+				width: 40%;
+
+				div {
+					color: #EEEEEE;
+				}
+			}
+		}
+	}
+}
