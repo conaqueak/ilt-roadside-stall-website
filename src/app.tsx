@@ -8,6 +8,9 @@ import {
 } from 'react-router-dom';
 import { observer } from 'mobx-react';
 
+// Components
+import Loader from './components/Loader';
+
 // Components: Layout
 import Layout from './components/Layout';
 
@@ -25,6 +28,9 @@ export default observer(function App(props: any) {
 		<>
 			<div className="app">
 				<div />
+			</div>
+			<div id="full-screen-loader" className="loading">
+				<Loader />
 			</div>
 		</>
 	);
