@@ -1,0 +1,202 @@
+#full-screen-loader {
+	&.loading {
+		height: 100%;
+	}
+
+	@keyframes pathTriangle {
+		33% {
+			stroke-dashoffset: 74;
+		}
+
+		66% {
+			stroke-dashoffset: 147;
+		}
+
+		100% {
+			stroke-dashoffset: 221;
+		}
+	}
+
+	@keyframes dotTriangle {
+		33% {
+			transform: translate(0, 0);
+		}
+
+		66% {
+			transform: translate(calc(10px * var(--scale)), calc(-18px * var(--scale)));
+		}
+
+		100% {
+			transform: translate(calc(-10px * var(--scale)), calc(-18px * var(--scale)));
+		}
+	}
+
+	@keyframes pathRect {
+		25% {
+			stroke-dashoffset: 64;
+		}
+
+		50% {
+			stroke-dashoffset: 128;
+		}
+
+		75% {
+			stroke-dashoffset: 192;
+		}
+
+		100% {
+			stroke-dashoffset: 256;
+		}
+	}
+
+	@keyframes dotRect {
+		25% {
+			transform: translate(0, 0);
+		}
+
+		50% {
+			transform: translate(calc(18px * var(--scale)), calc(-18px * var(--scale)));
+		}
+
+		75% {
+			transform: translate(0, calc(-36px * var(--scale)));
+		}
+
+		100% {
+			transform: translate(calc(-18px * var(--scale)), calc(-18px * var(--scale)));
+		}
+	}
+
+	@keyframes pathCircle {
+		25% {
+			stroke-dashoffset: 125;
+		}
+
+		50% {
+			stroke-dashoffset: 175;
+		}
+
+		75% {
+			stroke-dashoffset: 225;
+		}
+
+		100% {
+			stroke-dashoffset: 275;
+		}
+	}
+
+	@keyframes tick {
+		0% {
+			stroke-dashoffset: 20;
+		}
+
+		100% {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	--scale: 4; // 放大倍数，1为原始大小，全屏建议4
+	--duration: 3s;
+
+	-webkit-font-smoothing: antialiased;
+	background: rgba(0, 0, 0);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	position: fixed;
+	top: 0;
+	height: 0;
+	width: 100%;
+	overflow: hidden;
+	transition: 1s all;
+	z-index: 9999;
+
+	>.animation {
+		--path: #ffffff;
+		--dot: #ff4800;
+		height: calc(44px * var(--scale));
+		position: relative;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+
+			rect,
+			polygon,
+			circle {
+				fill: none;
+				stroke: var(--path);
+				stroke-width: 10px;
+				stroke-linejoin: round;
+				stroke-linecap: round;
+			}
+
+			polygon {
+				stroke-dasharray: 145 (221 - 145) 145 (221 - 145);
+				stroke-dashoffset: 0;
+				animation: pathTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+			}
+
+			rect {
+				stroke-dasharray: calc(256 / 4 * 3) calc(256 / 4) calc(256 / 4 * 3) calc(256 / 4);
+				stroke-dashoffset: 0;
+				animation: pathRect 3s cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+			}
+
+			circle {
+				stroke-dasharray: calc(200 / 4 * 3) calc(200 / 4) calc(200 / 4 * 3) calc(200 / 4);
+				stroke-dashoffset: 75;
+				animation: pathCircle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+			}
+		}
+
+		&.tick>svg {
+			animation: tick .5s;
+			stroke: #56BDA2;
+			stroke-dasharray: 20;
+		}
+
+		&.circle:before,
+		&.triangle:before,
+		&.square:before {
+			content: '';
+			width: calc(6px * var(--scale));
+			height: calc(6px * var(--scale));
+			border-radius: 50%;
+			position: absolute;
+			display: block;
+			background: var(--dot);
+			top: calc(37px * var(--scale));
+			left: calc(19px * var(--scale));
+			transform: translate(calc(-18px * var(--scale)), calc(-18px * var(--scale)));
+			animation: dotRect var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+		}
+
+		&.triangle {
+			width: calc(48px * var(--scale));
+
+			&:before {
+				left: calc(21px * var(--scale));
+				transform: translate(calc(-10px * var(--scale)), calc(-18px * var(--scale)));
+				animation: dotTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+			}
+		}
+	}
+
+	>.text {
+		>h1 {
+			font-size: calc(1rem * var(--scale));
+			color: white;
+			text-align: center;
+			margin-top: calc(.5rem * var(--scale));
+		}
+
+		>p {
+			font-size: calc(.325rem * var(--scale));
+			color: white;
+			text-align: center;
+		}
+	}
+}
