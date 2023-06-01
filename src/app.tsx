@@ -10,6 +10,7 @@ import { observer } from 'mobx-react';
 
 // Components
 import Loader from './components/Loader';
+import GoTop from './components/GoTop';
 
 // Components: Layout
 import Layout from './components/Layout';
@@ -29,6 +30,7 @@ export default observer(function App(props: any) {
 			<div className="app">
 				<div />
 			</div>
+			<GoTop />
 			<div id="full-screen-loader" className="loading">
 				<Loader />
 			</div>
