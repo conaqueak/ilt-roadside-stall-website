@@ -1,0 +1,19 @@
+#component-go-top {
+	position: fixed;
+	bottom: 3rem;
+	right: 3rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: white;
+	border-radius: 50%;
+	box-shadow: 0 0 5px 1px rgba(0, 0, 0, .1);
+	height: 4rem;
+	width: 4rem;
+	cursor: pointer;
+	z-index: 499;
+
+	>span {
+		font-size: 3rem;
+	}
+}
