@@ -15,11 +15,14 @@ import GoTop from './components/GoTop';
 // Components: Layout
 import Layout from './components/Layout';
 
+// Components: Home
+import Home from './components/Home';
+
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path="/" element={<Layout />}>
 			<Route path="*" element={<Navigate to="/" />} />
-			<Route path="/" element={<div />} />
+			<Route path="/" element={<Home />} />
 		</Route>
 	)
 );
