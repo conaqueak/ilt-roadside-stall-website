@@ -1,0 +1,380 @@
+#component-home {
+	>.header {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background-image: url(https://oss.coinaqrs.com/ffxiv/image/website/radz_at_han_background.jpg);
+		background-size: cover;
+		background-position: top;
+		background-repeat: no-repeat;
+		padding-top: 5rem;
+
+		>.container {
+			display: flex;
+			flex-direction: row-reverse;
+			justify-content: space-between;
+			align-items: center;
+			padding: 6rem 10rem 8rem;
+			width: 100%;
+			max-width: var(--universal-container-max-width);
+			min-width: var(--universal-container-min-width);
+
+			>.text {
+
+				>h1,
+				h2,
+				h3 {
+					font-weight: normal;
+					color: rgb(255, 255, 255);
+					text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.75);
+				}
+
+				>h1 {
+					font-size: 5rem;
+				}
+
+				>h2 {
+					font-size: 1.5rem;
+				}
+
+				>h3 {
+					font-size: 1rem;
+				}
+			}
+
+			img {
+				@keyframes floating {
+					0% {
+						transform: translateY(-15px);
+					}
+
+					50% {
+						transform: translateY(15px);
+					}
+
+					100% {
+						transform: translateY(-15px);
+					}
+				}
+
+				height: 15rem;
+				width: auto;
+				animation: floating 5s ease infinite;
+			}
+		}
+
+		>.ads {
+			width: 100%;
+			background-color: rgba(0, 0, 0, 0.25);
+			padding: 1rem 0;
+
+			>.container {
+				display: flex;
+				justify-content: center;
+				color: #eeeeee;
+			}
+		}
+	}
+
+	>.body {
+		display: flex;
+		justify-content: center;
+		background-color: rgb(255, 255, 255);
+		box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.5);
+		padding: 5rem 10rem;
+
+		>.container {
+			width: 100%;
+			max-width: var(--universal-container-max-width);
+			min-width: var(--universal-container-min-width);
+
+			>* {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+
+				>.image {
+					display: flex;
+
+					>img {
+						width: auto;
+					}
+				}
+
+				>.description {
+					>h1 {
+						font-size: 4rem;
+						font-weight: bold;
+						margin-bottom: 2rem;
+					}
+
+					>p:nth-child(2) {
+						font-weight: bold;
+					}
+
+					>p:not(:nth-child(2)) {
+						color: #999999;
+					}
+				}
+
+				>div {
+					width: 38rem;
+				}
+			}
+
+			>.box_1 {
+				>.image {
+					>.container {
+						flex-direction: column;
+
+						>div {
+							img {
+								transform: rotate(20deg);
+								transition: 0.3s all;
+							}
+
+							img:not(:first-child) {
+								margin-left: 1.5rem;
+							}
+
+							img:hover {
+								transform: rotate(10deg);
+							}
+						}
+
+						>.second_line {
+							margin-top: 1.5rem;
+							margin-left: 2rem;
+						}
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #2ca2b4, #5598de 24%, #7f87ff 45%, #f65aad 76%, #ec3d43);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+
+			>.box_2 {
+				>.image {
+					img {
+						height: 8rem;
+						transition: 0.3s all;
+					}
+
+					img:hover {
+						transform: scale(1.2);
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #6f1e91 0%, #9429b1 40%, #9e31c6 55%, #b738da 60%);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+
+			>.box_3 {
+				>.image {
+					img {
+						height: 15rem;
+						transition: 0.3s all;
+					}
+
+					img:hover {
+						transform: scale(1.2);
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #1e3791 0%, #2948b1 40%, #3153c6 55%, #385fda 60%);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+
+			>.box_4 {
+				>.image {
+					img {
+						height: 10rem;
+						transition: 0.3s all;
+					}
+
+					img:hover {
+						transform: scale(1.2);
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #1e9167 0%, #29b19d 40%, #31c6a1 55%, #38dab2 60%);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+
+			>.box_5 {
+				>.image {
+					>img {
+						height: 12rem;
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #911e1e 0%, #b12929 40%, #c63131 55%, #da3838 60%);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+
+			>.box_6 {
+				>.image {
+					>img {
+						height: 20rem;
+					}
+				}
+
+				>.description {
+					h1 {
+						color: transparent;
+						background-image: linear-gradient(90deg, #2ca2b4, #5598de 24%, #7f87ff 45%, #f65aad 76%, #ec3d43);
+						-webkit-background-clip: text;
+						background-clip: text;
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (min-width: 1300px) {
+	#component-home {
+		>.body {
+			>.container {
+				>* {
+					>div:nth-child(2) {
+						margin-left: 5rem;
+					}
+				}
+
+				>div:not(:first-child) {
+					margin-top: 8rem;
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: 1300px) {
+	#component-home {
+		>.header {
+			>.container {
+				display: flex;
+				flex-direction: column;
+
+				>.text {
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+
+					>h1,
+					h2,
+					h3 {
+						font-weight: normal;
+						color: rgb(255, 255, 255);
+						text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.75);
+					}
+
+					>h1 {
+						font-size: 5rem;
+					}
+
+					>h2 {
+						font-size: 1.5rem;
+					}
+
+					>h3 {
+						font-size: 1rem;
+					}
+				}
+			}
+		}
+
+		>.body {
+			>.container {
+				>* {
+					>.image {
+						justify-content: center;
+					}
+
+					>.description {
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+					}
+				}
+
+				>*:nth-child(odd) {
+					>*:nth-child(2) {
+						margin-top: 3rem;
+					}
+				}
+
+				>*:nth-child(even) {
+					>*:nth-child(1) {
+						margin-top: 3rem;
+					}
+				}
+
+				>.box_1 {
+					display: flex;
+					flex-direction: column;
+				}
+
+				>.box_2 {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+
+				>.box_3 {
+					display: flex;
+					flex-direction: column;
+				}
+
+				>.box_4 {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+
+				>.box_5 {
+					display: flex;
+					flex-direction: column;
+				}
+
+				>.box_6 {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+
+				>div:not(:first-child) {
+					margin-top: 4rem;
+				}
+			}
+		}
+	}
+}
