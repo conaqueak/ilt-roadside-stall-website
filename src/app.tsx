@@ -8,9 +8,13 @@ import {
 } from 'react-router-dom';
 import { observer } from 'mobx-react';
 
+// MobX Store
+import AuthenticationStore from './store/Authentication';
+
 // Components
 import Loader from './components/Loader';
 import GoTop from './components/GoTop';
+import Authentication from './components/Authentication';
 
 // Components: Layout
 import Layout from './components/Layout';
@@ -36,6 +40,9 @@ export default observer(function App(props: any) {
 			<GoTop />
 			<div id="full-screen-loader" className="loading">
 				<Loader />
+			</div>
+			<div id="full-screen-authentication" className={`${AuthenticationStore.authOpen ? '' : 'hide'}`}>
+				<Authentication />
 			</div>
 		</>
 	);
