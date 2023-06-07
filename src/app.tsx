@@ -24,6 +24,7 @@ import Home from './components/Home';
 
 // Components: Profile
 import Profile from './components/Profile';
+import Profile_Update from './components/Profile/Update';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
@@ -32,6 +33,9 @@ const router = createBrowserRouter(
 			<Route path="/" element={<Home />} />
 			<Route path="/profile" element={<Profile />}>
 				<Route path="/profile" element={<Navigate to="/profile/update" />} />
+				<Route path="/profile/update" element={<Profile_Update />} />
+				<Route path="/profile/point" element={<Profile_Update />} />
+				<Route path="/profile/order" element={<Profile_Update />} />
 			</Route>
 		</Route>
 	)
