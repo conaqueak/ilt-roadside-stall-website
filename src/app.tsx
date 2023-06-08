@@ -28,6 +28,9 @@ import Layout from './components/Layout';
 // Components: Home
 import Home from './components/Home';
 
+// Components: Buy
+import Buy from './components/Buy';
+
 // Components: Profile
 import Profile from './components/Profile';
 import Profile_Update from './components/Profile/Update';
@@ -42,6 +45,8 @@ const router = createBrowserRouter(
 				<Route path="/profile/update" element={<Profile_Update />} />
 				<Route path="/profile/point" element={<Profile_Update />} />
 				<Route path="/profile/order" element={<Profile_Update />} />
+			</Route>
+			<Route path="/buy" element={<Buy />}>
 			</Route>
 		</Route>
 	)
