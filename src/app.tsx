@@ -30,6 +30,7 @@ import Home from './components/Home';
 
 // Components: Buy
 import Buy from './components/Buy';
+import Buy_PackageSelection from './components/Buy/PackageSelection';
 
 // Components: Profile
 import Profile from './components/Profile';
@@ -47,6 +48,7 @@ const router = createBrowserRouter(
 				<Route path="/profile/order" element={<Profile_Update />} />
 			</Route>
 			<Route path="/buy" element={<Buy />}>
+				<Route path="/buy" element={<Buy_PackageSelection />} />
 			</Route>
 		</Route>
 	)
