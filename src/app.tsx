@@ -8,8 +8,14 @@ import {
 } from 'react-router-dom';
 import { observer } from 'mobx-react';
 
+import { getJWTDecodedFromLocalStorage } from './utils/localStorage';
+
 // MobX Store
+import MainStore from './store/Main';
 import AuthenticationStore from './store/Authentication';
+import ProfileStore from './store/Profile';
+import DatasetStore from './store/Dataset';
+import ShoppingBagStore from './store/ShoppingBag';
 
 // Components
 import Loader from './components/Loader';
@@ -42,6 +48,21 @@ const router = createBrowserRouter(
 );
 
 export default observer(function App(props: any) {
+	React.useEffect(() => {
+		const async = async () => {
+			// 获取数据集内容
+			await DatasetStore.requestAllDataset();
+			// 更新购物袋中的订单数量
+			ShoppingBagStore.updateProductList();
+			// 如果 LocalStorage 中存在 token，则获取 token
+			const jwtDecoded: any = getJWTDecodedFromLocalStorage();
+			if (jwtDecoded != null) ProfileStore.updateLatestProfile();
+			// 网页加载完成
+			MainStore.updateLoaderLoading(false, '一切准备就绪', '即将为您呈现');
+		}
+		async();
+	}, []);
+
 	return (
 		<>
 			<div className="app">
