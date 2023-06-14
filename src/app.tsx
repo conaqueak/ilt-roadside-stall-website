@@ -42,6 +42,7 @@ import Buy_AddToBag from './components/Buy/AddToBag';
 
 // Components: Shopping Bag
 import ShoppingBag from './components/ShoppingBag';
+import ShoppingBag_Bag from './components/ShoppingBag/Bag';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
@@ -67,6 +68,7 @@ const router = createBrowserRouter(
 				<Route path="/buy/leve-and-job/customization" element={<Buy_AddToBag />} />
 			</Route>
 			<Route path="/shopping-bag" element={<ShoppingBag />}>
+				<Route path="/shopping-bag" element={<ShoppingBag_Bag />} />
 			</Route>
 		</Route>
 	)
