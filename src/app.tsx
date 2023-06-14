@@ -28,6 +28,10 @@ import Layout from './components/Layout';
 // Components: Home
 import Home from './components/Home';
 
+// Components: Profile
+import Profile from './components/Profile';
+import Profile_Update from './components/Profile/Update';
+
 // Components: Buy
 import Buy from './components/Buy';
 import Buy_PackageSelection from './components/Buy/PackageSelection';
@@ -36,9 +40,8 @@ import Buy_Job from './components/Buy/Job';
 import Buy_LeveAndJob from './components/Buy/LeveAndJob';
 import Buy_AddToBag from './components/Buy/AddToBag';
 
-// Components: Profile
-import Profile from './components/Profile';
-import Profile_Update from './components/Profile/Update';
+// Components: Shopping Bag
+import ShoppingBag from './components/ShoppingBag';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
@@ -62,6 +65,8 @@ const router = createBrowserRouter(
 				<Route path="/buy/leve-and-job" element={<Buy_LeveAndJob />} />
 				<Route path="/buy/leve-and-job/preset/:level" element={<Buy_AddToBag />} />
 				<Route path="/buy/leve-and-job/customization" element={<Buy_AddToBag />} />
+			</Route>
+			<Route path="/shopping-bag" element={<ShoppingBag />}>
 			</Route>
 		</Route>
 	)
