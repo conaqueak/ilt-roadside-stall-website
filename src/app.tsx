@@ -43,6 +43,7 @@ import Buy_AddToBag from './components/Buy/AddToBag';
 // Components: Shopping Bag
 import ShoppingBag from './components/ShoppingBag';
 import ShoppingBag_Bag from './components/ShoppingBag/Bag';
+import ShoppingBag_Checkout from './components/ShoppingBag/Checkout';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
@@ -69,6 +70,7 @@ const router = createBrowserRouter(
 			</Route>
 			<Route path="/shopping-bag" element={<ShoppingBag />}>
 				<Route path="/shopping-bag" element={<ShoppingBag_Bag />} />
+				<Route path="/shopping-bag/checkout" element={<ShoppingBag_Checkout />} />
 			</Route>
 		</Route>
 	)
