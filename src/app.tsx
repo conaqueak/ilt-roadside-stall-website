@@ -49,6 +49,7 @@ import ShoppingBag_Checkout from './components/ShoppingBag/Checkout';
 import Query from './components/Query';
 import Query_Search from './components/Query/Search';
 import Query_Order from './components/Query/Order';
+import Query_Product from './components/Query/Product';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
@@ -80,6 +81,7 @@ const router = createBrowserRouter(
 			<Route path="/query" element={<Query />}>
 				<Route path="/query" element={<Query_Search />} />
 				<Route path="/query/:order" element={<Query_Order />} />
+				<Route path="/query/:order/:product" element={<Query_Product />} />
 			</Route>
 		</Route>
 	)
