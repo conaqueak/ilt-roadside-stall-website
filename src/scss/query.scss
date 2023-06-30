@@ -1,0 +1,432 @@
+#component-query {
+    padding-top: 7rem;
+    background-image: url(https://oss.coinaqrs.com/ffxiv/image/website/thavnair_background.jpg);
+    background-size: 100%;
+    background-position: top;
+    background-repeat: no-repeat;
+    min-width: 1418px;
+    > .header {
+        padding: 6rem 10rem 8rem;
+        > .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            > h1,
+            > h2 {
+                font-weight: normal;
+                color: rgb(255, 255, 255);
+                text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.75);
+            }
+            > h1 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 5rem;
+                span {
+                    margin-right: 2rem;
+                    font-size: 4rem;
+                    color: white;
+                }
+            }
+            > h2 {
+                font-size: 1.5rem;
+            }
+        }
+    }
+    > .body {
+        display: flex;
+        background-color: rgb(255, 255, 255);
+        box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.5);
+        padding: 5rem;
+        > .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            // 搜索组件
+            > .search {
+                > .search-input-group {
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 50rem;
+                    height: 5rem;
+                    margin: 5rem 0 2rem 0;
+                    box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.3);
+                    border-radius: 50px;
+                    overflow: hidden;
+                    * {
+                        font-size: 1.5rem;
+                    }
+                    > .icon {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 5.5rem;
+                        height: 100%;
+                        z-index: 2;
+                    }
+                    > input {
+                        display: flex;
+                        align-items: center;
+                        outline: none;
+                        width: 100%;
+                        height: 100%;
+                        padding-left: 6rem;
+                        padding-right: 14rem;
+                    }
+                    > button {
+                        position: absolute;
+                        top: 5px;
+                        right: 5px;
+                        width: 13.5rem;
+                        height: 85%;
+                        background: linear-gradient(to bottom, #ae00ff, #8c00ff);
+                        color: white;
+                        box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.1);
+                        border-radius: 50px;
+                        cursor: pointer;
+                        z-index: 2;
+                    }
+                }
+                > .tip-message {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 3rem;
+                    width: 100%;
+                    color: red;
+                }
+            }
+            // 订单组件
+            > .order {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 91rem;
+                > .order-id {
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    h1 {
+                        font-size: 1.5rem;
+                    }
+                    p {
+                        font-size: 3rem;
+                    }
+                }
+                > .order-status {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 12rem;
+                    > .status-group {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: center;
+                        width: 10rem;
+                        filter: grayscale(1);
+                        * {
+                            color: rgb(180, 180, 180);
+                        }
+                        img {
+                            height: 4.5rem;
+                        }
+                        h1 {
+                            font-size: 1.5rem;
+                        }
+                        &.active {
+                            filter: none;
+                            * {
+                                color: black;
+                            }
+                        }
+                    }
+                    > .line {
+                        height: 1px;
+                        width: 5rem;
+                        border: 1px dashed rgb(180, 180, 180);
+                        margin: 0 3rem;
+                        &.active {
+                            border: 1px dashed black;
+                        }
+                    }
+                }
+                > .order-information {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    width: 50%;
+                    > div {
+                        margin: 1rem;
+                        p {
+                            font-size: 1.5rem;
+                        }
+                    }
+                    > div:not(.order-comment) {
+                        width: calc(50% - 2rem);
+                    }
+                    > .order-comment {
+                        width: 100%;
+                    }
+                }
+                > .order-product-list {
+                    width: 100%;
+                    ul {
+                        list-style: none;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                    }
+                    li {
+                        box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.1);
+                        padding: 1.5rem 3rem;
+                        margin-top: 1rem;
+                        border-radius: 15px;
+                        cursor: pointer;
+                        > .product-information {
+                            display: flex;
+                            align-items: center;
+                            width: 100%;
+                            div {
+                                flex: 1;
+                            }
+                            > .schedule-tip {
+                                background: rgb(153, 0, 255);
+                                color: white;
+                                padding: 0.5rem;
+                                border-radius: 10px;
+                                text-align: center;
+                            }
+                        }
+                        > .product-status {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            > .status-group {
+                                display: flex;
+                                flex-direction: column;
+                                justify-content: center;
+                                align-items: center;
+                                width: 10rem;
+                                filter: grayscale(1);
+                                * {
+                                    color: rgb(180, 180, 180);
+                                }
+                                img {
+                                    height: 3rem;
+                                }
+                                &.active {
+                                    filter: none;
+                                    * {
+                                        color: black;
+                                    }
+                                }
+                            }
+                            > .line {
+                                height: 1px;
+                                width: 2rem;
+                                border: 1px dashed rgb(180, 180, 180);
+                                margin: 0 1rem;
+                                &.active {
+                                    border: 1px dashed black;
+                                }
+                            }
+                        }
+                        > *:not(:first-child) {
+                            margin-top: 2rem;
+                        }
+                    }
+                }
+                > *:not(:first-child) {
+                    margin-top: 2rem;
+                }
+            }
+            // 产品组件
+            > .product {
+                // 计划表
+                > .schedule {
+                    > .information {
+                        display: flex;
+                        flex-direction: column;
+                        background: transparent;
+                        box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                        border-radius: 5px;
+                        overflow: hidden;
+                        > .group {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            height: 2rem;
+                            div {
+                                flex: 1;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                img {
+                                    height: 2rem;
+                                    margin-right: 0.5rem;
+                                }
+                            }
+                            &.header {
+                                font-weight: bold;
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                                background: rgba(0, 0, 0, 0.05);
+                                height: 3rem;
+                            }
+                        }
+                    }
+                    > .table {
+                        display: flex;
+                        justify-content: center;
+                        margin-top: 2rem;
+                        table {
+                            display: flex;
+                            flex-direction: column;
+                            border-collapse: collapse;
+                            background-color: rgba(248, 248, 248, 0.85);
+                            box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                            overflow: hidden;
+                            text-align: center;
+                            border-radius: 5px;
+                            * {
+                                font-size: 14px;
+                            }
+                            img {
+                                height: 1.5rem;
+                                width: 1.5rem;
+                                margin-right: 0.5rem;
+                            }
+                            thead {
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                                th {
+                                    height: 4rem;
+                                }
+                                th:nth-child(1) {
+                                    width: 32px;
+                                    padding: 0 0.5rem;
+                                }
+                                th:nth-child(2) {
+                                    width: 45px;
+                                }
+                                th:nth-child(3) {
+                                    width: 377px;
+                                }
+                                th:nth-child(4) {
+                                    width: 345px;
+                                }
+                                th:nth-child(5) {
+                                    width: 32px;
+                                    padding: 0 0.5rem;
+                                }
+                                th:nth-child(6) {
+                                    width: 32px;
+                                    padding: 0 0.5rem;
+                                }
+                                th:nth-child(7) {
+                                    width: 126px;
+                                }
+                                th:nth-child(8) {
+                                    width: 285px;
+                                }
+                            }
+                            tbody {
+                                max-height: 46rem;
+                                overflow-x: hidden;
+                                overflow-y: overlay;
+                                scrollbar-width: thin;
+                                scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+                                &::-webkit-scrollbar {
+                                    height: 0.75rem;
+                                    width: 0.75rem;
+                                }
+                                &::-webkit-scrollbar-thumb {
+                                    border: 0.1875rem solid transparent;
+                                    border-radius: 0.75rem;
+                                    box-shadow: inset 0 0 0.25rem 0.25rem rgba(255, 255, 255, 0.5);
+                                }
+                                td {
+                                    height: 2.5rem;
+                                    padding: 0 0.5rem;
+                                    > div {
+                                        display: flex;
+                                        align-items: center;
+                                        > div.amount {
+                                            width: 34px;
+                                            margin-left: 1rem;
+                                        }
+                                    }
+                                }
+                                div.title {
+                                    justify-content: left;
+                                }
+                                div.item {
+                                    justify-content: space-between;
+                                    > div:first-child {
+                                        display: flex;
+                                        align-items: center;
+                                    }
+                                }
+                                div.hq {
+                                    font-family: "FFXIV";
+                                    font-weight: bold;
+                                    color: rgba(0, 0, 0, 0.65);
+                                    margin-left: 0.2rem;
+                                }
+                                div.materia {
+                                    margin-left: 2rem;
+                                }
+                                tr:nth-child(even) {
+                                    background-color: rgba(226, 226, 226, 0.85);
+                                }
+                                td:nth-child(1) {
+                                    width: 32px;
+                                }
+                                td:nth-child(2) {
+                                    width: 45px;
+                                }
+                                td:nth-child(3) {
+                                    width: 377px;
+                                }
+                                td:nth-child(4) {
+                                    width: 345px;
+                                }
+                                td:nth-child(5) {
+                                    width: 32px;
+                                }
+                                td:nth-child(6) {
+                                    width: 32px;
+                                }
+                                td:nth-child(7) {
+                                    width: 126px;
+                                }
+                                td:nth-child(8) {
+                                    width: 285px;
+                                }
+                            }
+                            .align-left {
+                                text-align: left;
+                            }
+                            .align-right {
+                                text-align: right;
+                            }
+                        }
+                    }
+                }
+            }
+            .global-click-to-copy:hover {
+                cursor: pointer;
+                color: rgba(0, 0, 0, 0.6);
+            }
+            .global-click-to-copy:active {
+                color: rgba(0, 0, 0, 1);
+            }
+        }
+    }
+}
