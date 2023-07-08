@@ -51,6 +51,9 @@ import Query_Search from './components/Query/Search';
 import Query_Order from './components/Query/Order';
 import Query_Product from './components/Query/Product';
 
+// Components: Calculator
+import Calculator from './components/Calculator';
+
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path="/" element={<Layout />}>
@@ -83,6 +86,7 @@ const router = createBrowserRouter(
 				<Route path="/query/:order" element={<Query_Order />} />
 				<Route path="/query/:order/:product" element={<Query_Product />} />
 			</Route>
+			<Route path="/calculator" element={<Calculator />} />
 		</Route>
 	)
 );
