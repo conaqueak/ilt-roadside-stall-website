@@ -1,0 +1,751 @@
+#component-calculator {
+    padding-top: 7rem;
+    background-image: url(https://oss.coinaqrs.com/ffxiv/image/website/endwalker_background.jpg);
+    background-size: 100%;
+    background-position: top;
+    background-repeat: no-repeat;
+    min-width: 1418px;
+    > .header {
+        padding: 6rem 10rem 8rem;
+        > .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            > h1 {
+                font-size: 5rem;
+                font-weight: normal;
+                color: rgb(255, 255, 255);
+                text-shadow: 0 0 .5rem rgba(0, 0, 0, .75);
+            }
+        }
+    }
+    > .body {
+        display: flex;
+        background-color: rgb(255, 255, 255);
+        box-shadow: 0 0 10px 1px rgba(0, 0, 0, .5);
+        padding: 5rem;
+        > .container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            // 配置板 Configuration
+            > .configuration {
+                display: flex;
+                // 侧边栏
+                > .sidebar {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    margin-right: 3rem;
+                    padding: 1.5rem;
+                    background: rgb(75, 75, 75);
+                    border-radius: 15px;
+                    box-shadow: 0 0 5px 1px rgba(0, 0, 0, .2);
+                    width: 25rem;
+                    * {
+                        font-size: 1.5rem;
+                        color: white;
+                    }
+                    > .top-group, > .bottom-group {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        list-style: none;
+                        width: 100%;
+                        li {
+                            display: flex;
+                            align-items: center;
+                            padding: 1.5rem;
+                            border-radius: 5px;
+                            width: 100%;
+                            transition: .2s all;
+                            span {
+                                margin-right: 1rem;
+                            }
+                        }
+                        li:not(:first-child) {
+                            margin-top: .5rem;
+                        }
+                        li:hover {
+                            cursor: pointer;
+                            background: #9900ff;
+                        }
+                    }
+                    > .bottom-group {
+                        margin-top: .5rem;
+                    }
+                }
+                // 内容
+                > .content {
+                    width: 60rem;
+                    > div:nth-child(n + 3) {
+                        margin-top: 1rem;
+                        padding: 1rem;
+                        border-radius: 10px;
+                        transition: .3s all;
+                    }
+                    > div:nth-child(n + 3):hover {
+                        background: rgba(0, 0, 0, .03);
+                    }
+                    > div:not(.mode) {
+                        display: flex;
+                        .tag {
+                            display: flex;
+                            flex-direction: column;
+                            width: 11rem;
+                            margin-right: 2rem;
+                            .label {
+                                display: flex;
+                                align-items: center;
+                                height: 3rem;
+                                img {
+                                    height: 3rem;
+                                    margin-right: 1rem;
+                                }
+                                h1 {
+                                    font-size: 1.5rem;
+                                }
+                            }
+                            .switch {
+                                margin-top: 1rem;
+                                padding: 0 .5rem;
+                                border-radius: 5px;
+                                background: red;
+                                color: white;
+                                text-align: center;
+                                cursor: pointer;
+                            }
+                        }
+                    }
+                    // 配置模式
+                    > .mode {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 20px;
+                        overflow: hidden;
+                        box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                        background: white;
+                        margin-bottom: 2rem;
+                        * {
+                            font-size: 1.5rem;
+                            font-weight: normal;
+                        }
+                        div {
+                            flex: 1;
+                            padding: 1.5rem 0;
+                            text-align: center;
+                            cursor: pointer;
+                        }
+                        div.selected {
+                            background: linear-gradient(to bottom, #ae00ff, #8c00ff);
+                            color: white;
+                        }
+                    }
+                    // 标题
+                    > .title {
+                        img {
+                            height: 6rem;
+                            margin-right: 2rem;
+                        }
+                        div {
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+                            h1 {
+                                font-size: 2rem;
+                            }
+                        }
+                    }
+                    // 职业
+                    > .job {
+                        .content {
+                            ul {
+                                display: flex;
+                                align-items: center;
+                                flex-wrap: wrap;
+                                list-style: none;
+                                width: 32rem;
+                            }
+                            li {
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                position: relative;
+                                height: 3rem;
+                                width: 7rem;
+                                border-radius: 10px;
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                background: linear-gradient(to bottom, rgb(255, 255, 255), rgb(235, 235, 235));
+                                overflow: hidden;
+                                padding: .5rem;
+                                cursor: pointer;
+                                transition: .3s all;
+                                img {
+                                    position: absolute;
+                                    opacity: .3;
+                                    right: -1.5rem;
+                                    top: -1.5rem;
+                                    height: 6rem;
+                                    width: auto;
+                                    z-index: 2;
+                                }
+                                p {
+                                    position: relative;
+                                    font-size: 1rem;
+                                    font-weight: bold;
+                                    z-index: 3;
+                                }
+                            }
+                            li:not(:first-child):not(:nth-child(5)) {
+                                margin-left: 1rem;
+                            }
+                            li:nth-child(n + 5) {
+                                margin-top: 1rem;
+                            }
+                            li:hover {
+                                transform: scale(1.08);
+                            }
+                        }
+                    }
+                    // 等级
+                    > .level {
+                        .content {
+                            display: flex;
+                            align-items: center;
+                            div {
+                                display: flex;
+                                align-items: center;
+                            }
+                            input {
+                                outline: none;
+                                background: transparent;
+                                border-bottom: 1px solid black;
+                                height: 2rem;
+                                text-align: center;
+                            }
+                            input.level {
+                                width: 2rem;
+                            }
+                            input.exp{
+                                width: 6rem;
+                            }
+                            p {
+                                width: 6rem;
+                                text-align: center;
+                            }
+                            .arrow {
+                                font-size: 2rem;
+                                margin: 0 2rem;
+                            }
+                        }
+                    }
+                    // 挑战笔记
+                    > .log {
+                        .content {
+                            .progress {
+                                display: flex;
+                                align-items: center;
+                                div {
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                    align-items: center;
+                                    height: 5rem;
+                                    width: 10rem;
+                                    p {
+                                        margin-top: .5rem;
+                                    }
+                                }
+                                input {
+                                    height: 2rem;
+                                    width: 3rem;
+                                    text-align: center;
+                                    border-bottom: 1px solid black;
+                                    background: transparent;
+                                    outline: none;
+                                }
+                            }
+                            .completion {
+                                margin-top: 1rem;
+                                ul {
+                                    list-style: none;
+                                }
+                                li {
+                                    display: flex;
+                                    align-items: center;
+                                    height: 3rem;
+                                    border-radius: 10px;
+                                    box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                    background: linear-gradient(to bottom, rgb(255, 255, 255), rgb(235, 235, 235));
+                                    overflow: hidden;
+                                    padding: .5rem;
+                                    cursor: pointer;
+                                    transition: .3s all;
+                                    img {
+                                        height: 2rem;
+                                    }
+                                    h1 {
+                                        flex: 1;
+                                        text-align: center;
+                                    }
+                                }
+                                li:not(:first-child) {
+                                    margin-top: 1rem;
+                                }
+                                li:hover {
+                                    transform: scale(1.08);
+                                }
+                            }
+                        }
+                    }
+                    // 职业任务
+                    > .quest-requirement, > .quest-completion {
+                        .content {
+                            ul {
+                                display: flex;
+                                flex-wrap: wrap;
+                                list-style: none;
+                                width: 45rem;
+                                li {
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    position: relative;
+                                    height: 3rem;
+                                    width: 10rem;
+                                    border-radius: 10px;
+                                    box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                    background: linear-gradient(to bottom, rgb(255, 255, 255), rgb(235, 235, 235));
+                                    padding: .5rem;
+                                    cursor: pointer;
+                                    transition: .3s all;
+                                    img {
+                                        height: 2rem;
+                                    }
+                                    h1 {
+                                        flex: 1;
+                                        text-align: center;
+                                    }
+                                }
+                                li:not(:nth-child(4n + 1)):not(:nth-child(4n + 5)):not(:nth-child(4n + 9)):not(:nth-child(4n + 13)):not(:nth-child(4n + 17)) {
+                                    margin-left: 1rem;
+                                }
+                                li:nth-child(n + 5) {
+                                    margin-top: 1rem;
+                                }
+                                li:hover {
+                                    transform: scale(1.08);
+                                }
+                            }
+                        }
+                    }
+                    // 其他选项
+                    > .other {
+                        .content {
+                            display: flex;
+                            align-items: center;
+                            div {
+                                display: flex;
+                                align-items: center;
+                                border-radius: 10px;
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                background: linear-gradient(to bottom, rgb(255, 255, 255), rgb(235, 235, 235));
+                                padding: .5rem 1.5rem;
+                                cursor: pointer;
+                                transition: .3s all;
+                                font-weight: bold;
+                                img {
+                                    height: 2rem;
+                                    margin-right: 1rem;
+                                }
+                            }
+                            div:not(:first-child) {
+                                margin-left: 1rem;
+                            }
+                            div:hover {
+                                transform: scale(1.08);
+                            }
+                        }
+                    }
+                    > button {
+                        font-size: 1.5rem;
+                        margin: 3rem auto 0 auto;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: linear-gradient(to bottom, #ae00ff, #8c00ff);
+                        box-shadow: 0 0 5px 1px rgba(0, 0, 0, .2);
+                        border-radius: 30px;
+                        color: white;
+                        cursor: pointer;
+                        padding: 1rem 5rem;
+                        span {
+                            font-size: 1.5rem;
+                            color: white;
+                            margin-right: 1rem;
+                        }
+                    }
+                    > button.disabled {
+                        background: grey;
+                        cursor: default;
+                    }
+                }
+            }
+            // 计划表与订单生成
+            > .schedule, > .selection {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 91rem;
+                // 顶部栏
+                > .topbar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 3rem;
+                    padding: 1.5rem;
+                    background: rgb(75, 75, 75);
+                    border-radius: 15px;
+                    box-shadow: 0 0 5px 1px rgba(0, 0, 0, .2);
+                    width: 100%;
+                    * {
+                        font-size: 1.5rem;
+                        color: white;
+                    }
+                    > .left-group, > .right-group {
+                        display: flex;
+                        align-items: center;
+                        list-style: none;
+                        li {
+                            display: flex;
+                            align-items: center;
+                            padding: 1.5rem;
+                            border-radius: 5px;
+                            height: 100%;
+                            transition: .2s all;
+                            span {
+                                margin-right: 1rem;
+                            }
+                        }
+                        li:not(:first-child) {
+                            margin-left: .5rem;
+                        }
+                        li:hover {
+                            cursor: pointer;
+                            background: #9900ff;
+                        }
+                    }
+                    > .right-group {
+                        margin-left: .5rem;
+                    }
+                }
+
+            }
+            // 计划表
+            > .schedule {
+                // 内容
+                > .content {
+                    > .information {
+                        display: flex;
+                        flex-direction: column;
+                        background: transparent;
+                        box-shadow: 0 0 3px 1px rgba(0, 0, 0, .2);
+                        border-radius: 5px;
+                        overflow: hidden;
+                        > .group {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            height: 2rem;
+                            div {
+                                flex: 1;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                img {
+                                    height: 2rem;
+                                    margin-right: .5rem;
+                                }
+                            }
+                            &.header {
+                                font-weight: bold;
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, .2);
+                                background: rgba(0, 0, 0, .05);
+                                height: 3rem;
+                            }
+                        }
+                    }
+                    > .table {
+                        display: flex;
+                        justify-content: center;
+                        margin-top: 2rem;
+                        table {
+                            display: flex;
+                            flex-direction: column;
+                            border-collapse: collapse;
+                            background-color: rgba(248, 248, 248, .85);
+                            box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                            overflow: hidden;
+                            text-align: center;
+                            border-radius: 5px;
+                            * {
+                                font-size: 14px;
+                            }
+                            img {
+                                height: 1.5rem;
+                                width: 1.5rem;
+                                margin-right: .5rem;
+                            }
+                            thead {
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.2);
+                                th {
+                                    height: 4rem;
+                                }
+                                th:nth-child(1) {
+                                    width: 32px;
+                                    padding: 0 .5rem;
+                                }
+                                th:nth-child(2) {
+                                    width: 45px;
+                                }
+                                th:nth-child(3) {
+                                    width: 377px;
+                                }
+                                th:nth-child(4) {
+                                    width: 345px;
+                                }
+                                th:nth-child(5) {
+                                    width: 32px;
+                                    padding: 0 .5rem;
+                                }
+                                th:nth-child(6) {
+                                    width: 32px;
+                                    padding: 0 .5rem;
+                                }
+                                th:nth-child(7) {
+                                    width: 126px;
+                                }
+                                th:nth-child(8) {
+                                    width: 285px;
+                                }
+                            }
+                            tbody {
+                                max-height: 46rem;
+                                overflow-x: hidden;
+                                overflow-y: overlay;
+                                scrollbar-width: thin;
+                                scrollbar-color: rgba(255, 255, 255, .5) transparent;
+                                &::-webkit-scrollbar{
+                                    height: .75rem;
+                                    width: .75rem;
+                                }
+                                &::-webkit-scrollbar-thumb{
+                                    border: .1875rem solid transparent;
+                                    border-radius: .75rem;
+                                    box-shadow: inset 0 0 .25rem .25rem rgba(255, 255, 255, .5);
+                                }
+                                td {
+                                    height: 2.5rem;
+                                    padding: 0 .5rem;
+                                    > div {
+                                        display: flex;
+                                        align-items: center;
+                                        > div.amount {
+                                            width: 34px;
+                                            margin-left: 1rem;
+                                        }
+                                    }
+                                }
+                                div.title {
+                                    justify-content: left;
+                                }
+                                div.item {
+                                    justify-content: space-between;
+                                    > div:first-child {
+                                        display: flex;
+                                        align-items: center;
+                                    }
+                                }
+                                div.hq {
+                                    font-family: 'FFXIV';
+                                    font-weight: bold;
+                                    color: rgba(0, 0, 0, .65);
+                                    margin-left: .2rem;
+                                }
+                                div.materia {
+                                    margin-left: 2rem;
+                                }
+                                tr:nth-child(even) {
+                                    background-color: rgba(226, 226, 226, 0.85);
+                                }
+                                td:nth-child(1) {
+                                    width: 32px;
+                                }
+                                td:nth-child(2) {
+                                    width: 45px;
+                                }
+                                td:nth-child(3) {
+                                    width: 377px;
+                                }
+                                td:nth-child(4) {
+                                    width: 345px;
+                                }
+                                td:nth-child(5) {
+                                    width: 32px;
+                                }
+                                td:nth-child(6) {
+                                    width: 32px;
+                                }
+                                td:nth-child(7) {
+                                    width: 126px;
+                                }
+                                td:nth-child(8) {
+                                    width: 285px;
+                                }
+                            }
+                            .align-left {
+                                text-align: left;
+                            }
+                            .align-right {
+                                text-align: right;
+                            }
+                        }
+                    }
+                }
+            }
+            // 为订单生成计划表
+            > .selection {
+                > .content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    width: 100%;
+                    > .result {
+                        width: 85rem;
+                        ul.order-list {
+                            list-style: none;
+                        }
+                        li.order-list-item {
+                            .order-information {
+                                position: relative;
+                                display: flex;
+                                align-items: center;
+                                background: linear-gradient(to bottom, #ae00ff, #8c00ff);
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                height: 7rem;
+                                padding: 0 3rem;
+                                border-radius: 15px;
+                                cursor: pointer;
+                                > div {
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                    * {
+                                        color: white;
+                                    }
+                                    p {
+                                        font-size: 1.5rem;
+                                    }
+                                }
+                                > div:not(:first-child):not(.chevron) {
+                                    margin-left: 2rem;
+                                }
+                                > div:nth-child(1) {
+                                    width: 17rem;
+                                }
+                                > div:nth-child(2) {
+                                    width: 20rem;
+                                }
+                                > div:nth-child(3) {
+                                    width: 9rem;
+                                }
+                                > div:nth-child(4) {
+                                    width: 20rem;
+                                }
+                                > .chevron {
+                                    position: absolute;
+                                    top: 0;
+                                    right: 0;
+                                    height: 100%;
+                                    width: 9rem;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    span {
+                                        font-size: 3rem;
+                                    }
+                                }
+                            }
+                            ul.product-list {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                list-style: none;
+                            }
+                            li.product-list-item {
+                                position: relative;
+                                display: flex;
+                                align-items: center;
+                                background: white;
+                                box-shadow: 0 0 3px 1px rgba(0, 0, 0, .1);
+                                height: 5rem;
+                                width: 80rem;
+                                padding: 0 3rem;
+                                margin-top: 1rem;
+                                border-radius: 15px;
+                                cursor: pointer;
+                                > div {
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                }
+                                > div:not(:first-child) {
+                                    margin-left: 2rem;
+                                }
+                                > div:nth-child(1) {
+                                    width: 16rem;
+                                }
+                                > div:nth-child(2) {
+                                    width: 10rem;
+                                }
+                                > div:nth-child(3) {
+                                    width: 15rem;
+                                }
+                                > div:nth-child(4) {
+                                    flex: 1;
+                                }
+                            }
+                        }
+                        li.order-list-item:not(:first-child) {
+                            margin-top: 1rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .global-option-selected {
+        box-shadow: 0 0 0 5px rgb(174, 0, 255) !important;
+    }
+    .global-option-disabled {
+        opacity: .3 !important;
+        cursor: default !important;
+    }
+    .global-option-disabled:hover {
+        transform: none !important;
+    }
+    .global-switch-off {
+        background: gray !important;
+    }
+    .global-chunk-hide {
+        display: none !important;
+    }
+    .global-click-to-copy:hover {
+        cursor: pointer;
+        color: rgba(0, 0, 0, .6);
+    }
+    .global-click-to-copy:active {
+        color: rgba(0, 0, 0, 1);
+    }
+}
